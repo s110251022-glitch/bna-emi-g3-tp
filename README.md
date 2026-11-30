@@ -1,0 +1,14 @@
+# 7-ELEVEN Taiwan 商業新聞分析 Agent｜第 3 組（Group 3）
+
+國立暨南國際大學「商業時事分析（BNA-EMI 1151）」第 3 組期末專題（Term Project）。
+Instructor: Prof. Shihmin Lo／指導教授：駱世民
+
+- 網站：https://s110251022-glitch.github.io/bna-emi-g3-tp/
+- 首頁檔案：`index.html`（雙語單頁網站：首頁 KPI、PESTEL、BMC、Financial BI、News DA（TP-DA）、每週情報、詞彙表）
+
+## 說明
+- 純靜態網頁，沒有後端、資料庫或 API 金鑰；審核狀態為 2026-11-30 主網站的快照。
+- 外部載入：Chart.js（cdnjs）、Google Fonts；標籤點閱數使用免費、免金鑰的公開計數服務（匿名，不含個人資料）。
+- 資料來源以公開資訊觀測站（MOPS）、統一超商公開財報與原始新聞報導為主，各頁均附原始連結。
+- AI 使用揭露：資料整理與初稿由 BNA Agent（Claude）協助，解讀經小組討論、改寫並審核。
+- 非 7-ELEVEN 或統一超商官方網站；7-ELEVEN 及相關商標屬其權利人所有。
