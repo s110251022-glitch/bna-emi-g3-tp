@@ -1110,6 +1110,14 @@ nav.stabs .st-s{font-size:12px;color:var(--ink-3)!important;line-height:1.4}
 .bmc-role b{font-size:13px}.bmc-role.side-create,.bmc-role.side-cost{border-left-color:var(--cs-2)}.bmc-role.side-deliver,.bmc-role.side-rev{border-left-color:var(--cs-4)}
 .bg-h{font-size:12.5px;font-weight:700;color:var(--fold-ink);background:var(--fold-bg);border-radius:8px;padding:4px 10px;margin:12px 0 4px}
 .bg-h:first-of-type{margin-top:2px}
+details.bg-d>summary.bg-h{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;user-select:none}
+details.bg-d>summary.bg-h::-webkit-details-marker{display:none}
+details.bg-d>summary.bg-h::after{content:"▸";margin-left:auto;font-size:13px;color:var(--fold-sub)}
+details.bg-d[open]>summary.bg-h::after{content:"▾"}
+details.bg-d>summary.bg-h:hover{background:var(--fold-bg-h)}
+details.bg-d>summary.bg-h:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.bg-d:first-child>summary.bg-h{margin-top:2px}
+details.bg-d .bg-n{font-weight:500;font-size:11.5px;color:var(--fold-sub)}
 .fx-cap{font-size:12.5px;color:var(--ink-2);margin:0 0 12px;line-height:1.6}
 .bi-src{padding-left:48px;margin-top:-2px}.fx-ev{display:block;font-size:11.5px;color:var(--fold-sub);margin-top:3px}.fx-ev a{color:inherit}
 .vpta{display:flex;flex-direction:column;gap:8px}
@@ -1721,9 +1729,11 @@ function bmcTx(){ const F=BMCF(), zh=S.lang==='zh'; if(!F.tx) return '';
    <div class="txm">${F.tx.map(r=>`<div class="txm-r"><div class="txm-m"><b>${esc(r.m)}</b><small>${esc(tx(r.flow))}</small></div><div class="txm-t">${esc(tx(r.t))}${bmcEv(r.refs,r.src)}</div></div>`).join('')}</div></div>`; }
 function bmcRFM(){ const F=BMCF(), zh=S.lang==='zh'; if(!F.rfm) return '';
   return `<div class="card fx" style="margin-top:14px"><h3>${zh?'用 RFM 看會員經營':'Member management through RFM'}</h3><div class="rfm"><div><b>R</b><span>Recency<br>${zh?'多久沒來':'How long since last visit'}</span></div><div><b>F</b><span>Frequency<br>${zh?'多常來':'How often'}</span></div><div class="rfm-q"><b>M</b><span>Monetary<br>${zh?'筆記未確認':'Unconfirmed'}</span></div></div><p class="fx-cap" style="margin:10px 0 0">${esc(tx(F.rfm))}</p></div>`; }
+document.addEventListener('toggle',e=>{ const d=e.target; if(d&&d.classList&&d.classList.contains('bg-d')){ S.bgOpen=S.bgOpen||{}; S.bgOpen[d.dataset.bg]=d.open; } },true);
 function bmcItems(b){ const zh=S.lang==='zh'; const li=i=>`<li>${stmtHTML(i,'bmc',b.id)}${i.src&&i.src.length?`<div class="bi-src">${bmcEv(null,i.src)}</div>`:''}</li>`;
   if(!b.groups) return `<ul class="clean">${(b.items||[]).map(li).join('')}</ul>`;
-  return b.groups.map(g=>{const its=(b.items||[]).filter(i=>i.g===g.id); if(!its.length) return ''; return `<div class="bg-h">${esc(zh?g.zh:g.en)}</div><ul class="clean">${its.map(li).join('')}</ul>`;}).join('')+(b.id==='KR'||b.id==='CS'?`<p class="small muted" style="margin:10px 0 0">${zh?'分類依 BNA W11 課堂架構，由小組歸類。':'Grouped by the group using the BNA W11 course framework.'}</p>`:''); }
+  S.bgOpen=S.bgOpen||{}; let gi=0;
+  return b.groups.map(g=>{const its=(b.items||[]).filter(i=>i.g===g.id); if(!its.length) return ''; const k=b.id+':'+g.id; const op=(k in S.bgOpen)?S.bgOpen[k]:(gi===0); gi++; return `<details class="bg-d" data-bg="${esc(k)}"${op?' open':''}><summary class="bg-h"><span class="bg-t">${esc(zh?g.zh:g.en)}</span><span class="bg-n">${its.length}${zh?' 項':(its.length>1?' items':' item')}</span></summary><ul class="clean">${its.map(li).join('')}</ul></details>`;}).join('')+(b.id==='KR'||b.id==='CS'?`<p class="small muted" style="margin:10px 0 0">${zh?'分類依 BNA W11 課堂架構，由小組歸類。':'Grouped by the group using the BNA W11 course framework.'}</p>`:''); }
 function bmcDetail(b){
   const st=effStatus('bmc',b.id,b.status);
   const evIds=[...new Set((b.items||[]).flatMap(i=>i.refs||[]))];
