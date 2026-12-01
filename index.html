@@ -260,6 +260,8 @@ body.tts-open .to-top{bottom:calc(118px + env(safe-area-inset-bottom))}
 .tts-x{margin-left:auto}
 .tts-voice{font-size:12px;color:var(--ink-3);margin-top:6px;line-height:1.5}
 .tts-voice.warn{color:var(--warn)}
+.tts-pick{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:var(--ink-3)}
+.tts-pick select{flex:1;min-width:0;max-width:340px;font:inherit;font-size:12px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
 .tts-on{background:var(--accent-soft)!important;outline:2px solid var(--accent);outline-offset:3px;border-radius:6px;scroll-margin-top:160px}
 body.tts-open{padding-bottom:110px}
 .theme-btn .ti{font-size:15px;line-height:1}
@@ -2703,7 +2705,10 @@ function glPop(btn){
   pop.style.left=(left+window.scrollX)+'px'; pop.style.top=(top+window.scrollY)+'px';
   S.glPopFor=btn; btn.setAttribute('aria-expanded','true');
 }
-function glVoice(zh){ try{ const vs=speechSynthesis.getVoices()||[]; if(zh) return vs.find(v=>/yating/i.test(v.name))||vs.find(v=>/zh[-_]TW/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||null; return vs.find(v=>/en[-_]GB/i.test(v.lang)&&!/female/i.test(v.name)&&/\bmale\b|daniel|george|arthur|ryan|oliver|thomas/i.test(v.name))||vs.find(v=>/en[-_]GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null; }catch(e){ return null; } }
+const GB_MALE=/\bmale\b|daniel|george|arthur|ryan|oliver|thomas|alfie|elliot|ethan|noah|jamie|harry|malcolm|rhys/i;
+function ttsPrefGet(zh){ try{ return localStorage.getItem(zh?'bna-voice-zh':'bna-voice-en')||''; }catch(e){ return ''; } }
+function ttsPrefSet(zh,name){ try{ if(name) localStorage.setItem(zh?'bna-voice-zh':'bna-voice-en',name); else localStorage.removeItem(zh?'bna-voice-zh':'bna-voice-en'); }catch(e){} }
+function glVoice(zh){ try{ const vs=speechSynthesis.getVoices()||[]; const pref=ttsPrefGet(zh); if(pref){ const p=vs.find(v=>v.name===pref); if(p) return p; } if(zh) return vs.find(v=>/yating/i.test(v.name))||vs.find(v=>/zh[-_]TW/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||null; const gb=vs.filter(v=>/en[-_]GB/i.test(v.lang)); const m=gb.filter(v=>!/female/i.test(v.name)&&GB_MALE.test(v.name)); return m.find(v=>v.localService)||m[0]||gb[0]||vs.find(v=>/^en/i.test(v.lang))||null; }catch(e){ return null; } }
 function glSpeak(id,btn){
   const zh=S.lang==='zh';
   if(!('speechSynthesis' in window)){ S.toast=zh?'這個瀏覽器不支援語音朗讀。':'This browser does not support speech.'; render(); return; }
@@ -2747,7 +2752,7 @@ function ttsChunks(t){
 function ttsVoiceInfo(){
   const zh=S.lang==='zh'; const v=glVoice(zh);
   const want = zh ? /yating/i : null;
-  let ok = v && (zh ? want.test(v.name) : (/en[-_]GB/i.test(v.lang) && /\bmale\b|george|ryan|daniel|arthur|oliver|thomas/i.test(v.name) && !/female/i.test(v.name)));
+  let ok = v && (ttsPrefGet(zh)===v.name || (zh ? want.test(v.name) : (/en[-_]GB/i.test(v.lang) && GB_MALE.test(v.name) && !/female/i.test(v.name))));
   return {v, ok:!!ok};
 }
 const NAV_IC={
@@ -2798,6 +2803,10 @@ function paintTtsBtn(){
   b.innerHTML=`<span class="ti" aria-hidden="true">${S.tts.open?'⏹':'🔊'}</span><span class="tl-txt">${S.tts.open?(zh?'關閉導覽':'Close guide'):(zh?'語音導覽':'Audio guide')}</span>`;
   b.setAttribute('aria-pressed', S.tts.open); b.setAttribute('aria-label', S.tts.open?(zh?'關閉語音導覽':'Close audio guide'):(zh?'開啟語音導覽':'Open audio guide')); b.title=b.getAttribute('aria-label');
 }
+function ttsVoiceSel(zh,cur){ let vs=[]; try{ vs=(speechSynthesis.getVoices()||[]).filter(v=>zh?/^zh/i.test(v.lang):/^en/i.test(v.lang)); }catch(e){} if(!vs.length) return '';
+ vs.sort((a,b)=>(/en[-_]GB/i.test(b.lang)-/en[-_]GB/i.test(a.lang))||a.name.localeCompare(b.name)); const pref=ttsPrefGet(zh);
+ return `<label class="tts-pick"><span>${zh?'選擇聲音':'Choose voice'}</span><select id="tts-voice-sel" aria-label="${zh?'選擇朗讀聲音':'Choose reading voice'}"><option value=""${pref?'':' selected'}>${zh?'自動（Taiwan-Yating 優先）':'Auto (British male first)'}</option>${vs.map(v=>`<option value="${esc(v.name)}"${pref===v.name?' selected':''}>${esc(v.name)}（${esc(v.lang)}）</option>`).join('')}</select></label>`; }
+document.addEventListener('change',e=>{ const t=e.target; if(!t||t.id!=='tts-voice-sel') return; const zh=S.lang==='zh'; ttsPrefSet(zh,t.value); const wasPlaying=S.tts.playing; paintTtsBar(); if(wasPlaying) ttsSpeakCurrent(); });
 function paintTtsBar(){
   const bar=document.getElementById('tts-bar'); if(!bar) return; const zh=S.lang==='zh'; const T=S.tts;
   bar.hidden=!T.open; document.body.classList.toggle('tts-open',T.open); if(!T.open){ bar.innerHTML=''; return; }
@@ -2813,7 +2822,7 @@ function paintTtsBar(){
    <button type="button" class="btn" data-act="tts-next" aria-label="${zh?'下一段':'Next'}" ${T.idx>=n-1?'disabled':''}>⏭</button>
    <span class="tts-pos" aria-live="polite">${n?(zh?`第 ${Math.min(T.idx+1,n)} / ${n} 段`:`Part ${Math.min(T.idx+1,n)} of ${n}`):(zh?'這頁沒有可朗讀的內容':'Nothing to read on this page')}</span>
    <button type="button" class="btn tts-x" data-act="tts-close" aria-label="${zh?'關閉語音導覽':'Close audio guide'}">✕</button></div>
-   <div class="tts-voice ${vi.ok?'':'warn'}">${voiceLine}</div>`;
+   <div class="tts-voice ${vi.ok?'':'warn'}">${voiceLine}</div>${ttsVoiceSel(zh,vi.v)}`;
 }
 function ttsMark(){ document.querySelectorAll('.tts-on').forEach(e=>e.classList.remove('tts-on')); const el=S.tts.segs[S.tts.idx]; if(el && S.tts.open){ el.classList.add('tts-on'); try{ el.scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){ el.scrollIntoView(); } } }
 function ttsSpeakCurrent(){
