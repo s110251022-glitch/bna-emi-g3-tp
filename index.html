@@ -2222,7 +2222,7 @@ function fiveForcesHTML(F){
       <ul class="clean ff-f">${(f.facts||[]).map(x=>`<li>${esc(tx(x))}${refsHTML(x.refs)}${x.src?`<span class="src">${src(x)}</span>`:''}</li>`).join('')}</ul>
       <div class="ff-lab">${zh?'小組解讀':'Group interpretation'}</div>
       ${stmtHTML({kind:'interp',zh:f.interp.zh,en:f.interp.en},'ff',f.key)}
-      ${(f.bmc||[]).length?`<div class="ff-bmc small">BMC：${f.bmc.map(id=>`<a href="#bmc-${esc(id)}">${esc(bmcName(id))}</a>`).join(zh?'、':', ')}</div>`:''}
+      ${(f.bmc||[]).length?`<div class="ff-bmc small">BMC${zh?'：':': '}${f.bmc.map(id=>`<a href="#bmc-${esc(id)}">${esc(bmcName(id))}</a>`).join(zh?'、':', ')}</div>`:''}
     </div>`;
   const fs=F.forces||[]; const riv=fs.filter(f=>f.pos==='riv'), rest=fs.filter(f=>f.pos!=='riv');
   return `<div class="card ff" style="margin-top:14px"><h3>${esc(tx(F.title))}</h3>
