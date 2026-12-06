@@ -222,7 +222,18 @@ header.top nav.tabs{display:none!important}
 .ff-lab{font-size:12px;font-weight:700;color:var(--ink-3);margin:10px 0 4px}
 .ff-f li{margin:6px 0;line-height:1.65}
 .ff-bmc{margin-top:10px;color:var(--ink-3)}
-.ff-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.ff-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;align-items:start}
+.ff-sc{margin-top:10px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--ink) 3%,var(--surface))}
+.ff-sc>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:9px 12px;cursor:pointer;font-size:13.5px;font-weight:700;color:var(--ink-2);user-select:none}
+.ff-sc>summary::-webkit-details-marker{display:none}
+.ff-sc>summary::before{content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s;margin-right:2px}
+.ff-sc[open]>summary::before{transform:rotate(45deg)}
+.ff-sc>summary em{font-style:normal;font-weight:500;font-size:12px;color:var(--ink-3);margin-left:auto}
+.ff-sc>summary:hover{color:var(--ink)}
+.ff-sc>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+.ff-sc>:not(summary){margin-left:12px;margin-right:12px}
+.ff-sc>:last-child{margin-bottom:12px}
+.ff-sc .ff-f{margin-top:0}
 @media (max-width:760px){.ff-g{grid-template-columns:1fr}.ff-map{gap:8px}.ff-t{min-height:66px;padding:8px 4px}.ff-t b{font-size:12.5px}.ff-lv{font-size:11px}.ff-lv em{display:none}}
 @media (prefers-reduced-motion: reduce){.sm-panel,.sm-scrim{transition:none}}
 .sm-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 4px 14px}
@@ -2215,15 +2226,17 @@ function fiveForcesHTML(F){
   const tile=f=>`<div class="ff-t ff-${esc(f.pos)} ${f.level==='high'?'hi':''}"><b>${esc(tx(f.name))}</b>${lv(f)}${AR[f.pos]?`<span class="ff-ar" aria-hidden="true">${AR[f.pos]}</span>`:''}</div>`;
   const bmcName=id=>tx(((S.data.bmc||[]).find(b=>b.id===id)||{}).name)||id;
   const src=x=>(x.src||[]).map(s=>` · <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(tx(s.name))}</a>`).join('');
-  const card=f=>`<div class="ff-c ${f.level==='high'?'hi':''}" id="ff-${esc(f.key)}" data-rvbox="${esc(revKey('ff',f.key))}">
+  const op=S.reviewMode?' open':'';
+  const card=f=>{ const nf=(f.facts||[]).length, np=((f.interp||{}).points||[]).length;
+    return `<div class="ff-c ${f.level==='high'?'hi':''}" id="ff-${esc(f.key)}" data-rvbox="${esc(revKey('ff',f.key))}">
       <div class="ff-h"><h4>${esc(tx(f.name))}</h4>${lv(f)}</div>
       ${reviewControls('ff',f.key,'pending',{inline:true})}
-      <div class="ff-lab">${zh?'事實':'Facts'}</div>
-      <ul class="clean ff-f">${(f.facts||[]).map(x=>`<li>${esc(tx(x))}${refsHTML(x.refs)}${x.src?`<span class="src">${src(x)}</span>`:''}</li>`).join('')}</ul>
-      <div class="ff-lab">${zh?'小組解讀':'Group interpretation'}</div>
-      ${stmtHTML({kind:'interp',zh:f.interp.zh,en:f.interp.en,points:f.interp.points},'ff',f.key)}
-      ${(f.bmc||[]).length?`<div class="ff-bmc small">BMC${zh?'：':': '}${f.bmc.map(id=>`<a href="#bmc-${esc(id)}">${esc(bmcName(id))}</a>`).join(zh?'、':', ')}</div>`:''}
-    </div>`;
+      <details class="ff-sc"${op}><summary><span>${zh?'事實':'Facts'}</span><em>${zh?nf+' 則':nf+(nf>1?' items':' item')}</em></summary>
+        <ul class="clean ff-f">${(f.facts||[]).map(x=>`<li>${esc(tx(x))}${refsHTML(x.refs)}${x.src?`<span class="src">${src(x)}</span>`:''}</li>`).join('')}</ul></details>
+      <details class="ff-sc ff-sc-i"${op}><summary><span>${zh?'小組解讀':'Group interpretation'}</span><em>${np?(zh?np+' 點':np+(np>1?' points':' point')):''}</em></summary>
+        ${stmtHTML({kind:'interp',zh:f.interp.zh,en:f.interp.en,points:f.interp.points},'ff',f.key)}
+        ${(f.bmc||[]).length?`<div class="ff-bmc small">BMC${zh?'：':': '}${f.bmc.map(id=>`<a href="#bmc-${esc(id)}">${esc(bmcName(id))}</a>`).join(zh?'、':', ')}</div>`:''}</details>
+    </div>`; };
   const fs=F.forces||[]; const riv=fs.filter(f=>f.pos==='riv'), rest=fs.filter(f=>f.pos!=='riv');
   return `<div class="card ff" style="margin-top:14px"><h3>${esc(tx(F.title))}</h3>
     <p class="ff-lead"><span class="badge b-interp">${esc(L().kind.interp||'Interpretation')}</span> ${esc(tx(F.lead))}</p>
