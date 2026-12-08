@@ -1661,6 +1661,17 @@ html[data-theme="dark"] .card,html[data-theme="dark"] .kt,html[data-theme="dark"
 #news-list details.nf-y>summary{border-bottom:3px double var(--ink)!important;background:transparent!important;padding:8px 2px!important}
 #news-list details.nf-y>summary .nf-t{font-size:24px}
 @media (max-width:640px){#news-list .tl-item>.card{grid-template-columns:1fr}#news-list .tl-item>.card .meta{grid-row:auto;grid-column:1;font-size:12.5px}#news-list .tl-item>.card>.row.space>.row,#news-list .tl-item>.card h3,#news-list .tl-item>.card>.small,#news-list .tl-item>.card>.row:last-child{grid-column:1}}
+
+/* ==== 搜尋與篩選：報紙索引列 ==== */
+.filters{background:transparent!important;border:0!important;border-top:2px solid var(--ink)!important;border-bottom:1px solid var(--line-2)!important;border-radius:0!important;padding:12px 2px!important;gap:10px 16px!important;box-shadow:none!important}
+.filters input[type=search],.filters input[type=date]{border:0!important;border-bottom:1px solid var(--ink-3)!important;border-radius:0!important;background:transparent!important;padding:6px 2px!important}
+.filters input[type=search]:focus,.filters input[type=date]:focus{outline:none;border-bottom:2px solid var(--ink)!important}
+.filters .row{gap:4px 16px!important;flex-wrap:wrap}
+.filters .chip{background:transparent!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;padding:3px 0!important;color:var(--ink-2)!important;font-size:14px!important}
+.filters .chip:hover{color:var(--ink)!important;border-bottom-color:var(--line-2)!important}
+.filters .chip[aria-pressed="true"]{color:var(--news-red)!important;font-weight:700;border-bottom-color:var(--news-red)!important;background:transparent!important}
+.filters .row+.row{width:100%;padding-top:8px;border-top:1px dotted var(--line-2)}
+.filters .btn{border-radius:2px!important}
 </style>
 </head>
 <body>
