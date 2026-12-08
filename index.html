@@ -1631,6 +1631,8 @@ html[data-theme="dark"] .card,html[data-theme="dark"] .kt,html[data-theme="dark"
 .ch-line a:hover .ch-dot{transform:scale(1.12)}
 .ch-line a:hover .ch-t{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:760px){.chap{overflow-x:auto;scrollbar-width:none;margin-left:-4px;margin-right:-4px}.chap::-webkit-scrollbar{display:none}.chap .ch-line{grid-template-columns:repeat(var(--n),minmax(100px,1fr))}.chap .ch-t{white-space:nowrap}.ch-ends{flex-direction:row;justify-content:space-between;min-width:0;order:-1}.ch-ends.r{order:2;justify-content:flex-end}.ch-s{display:none}.ch-t{font-size:12.5px}.ch-dot{width:24px;height:24px;font-size:12px}.ch-line li::before{top:11px}}
+
+.warnline{display:flex;align-items:flex-start}.warnline .wl-k{flex:none}.warnline .wl-b{line-height:1.75}
 </style>
 </head>
 <body>
@@ -2657,8 +2659,7 @@ function viewFinance(){
   else body=finVerify(w);
   return `<h1>Financial BI</h1>
   <div style="margin:12px 0 0">${tabs}</div>
-  <p class="lede" style="margin-top:14px">${S.lang==='zh'?'每張圖都標示報導主體、期間、單位與來源。事件與財務表現同時出現不代表因果。':'Every chart labels entity, period, unit and source. Events coinciding with performance do not establish causation.'}</p>
-  <div class="warnline" style="margin-bottom:16px"><b class="wl-k">${wlK()}</b>${esc(L().scopeWarn)}</div>${body}${legendHTML()}`;
+  <div class="warnline" style="margin:14px 0 16px"><b class="wl-k">${wlK()}</b><span class="wl-b">${S.lang==='zh'?'每張圖都標示報導主體、期間、單位與來源。事件與財務表現同時出現不代表因果。':'Every chart labels entity, period, unit and source. Events coinciding with performance do not establish causation.'}<br>${esc(L().scopeWarn)}</span></div>${body}${legendHTML()}`;
 }
 const finBox=(html)=>`<div class="interp-box" style="border-left-color:var(--accent);background:var(--accent-soft)">${html}</div>`;
 
