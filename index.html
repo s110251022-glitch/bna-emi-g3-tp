@@ -2221,7 +2221,7 @@ function dedupeSources(list){ const seen=new Set(); return list.filter(s=>{ if(s
 /* ---------------- PESTEL ---------------- */
 function viewPESTEL(sel){
   const dims=[...(S.data.pestel||[])].sort((a,b)=>a.order-b.order);
-  const cur=dims.find(x=>x.id===sel)||dims.find(x=>x.id==='T')||dims[0];
+  const cur=dims.find(x=>x.id===sel)||dims.find(x=>x.id==='P')||dims[0];
   const st=effStatus('pestel',cur.id,cur.status);
   const evIds=[...new Set([...(cur.developments||[]),...(cur.implications||[]),...(cur.responses||[])].flatMap(i=>i.refs||[]))];
   const srcs=cur.sources&&cur.sources.length?cur.sources:dedupeSources(evIds.flatMap(id=>evById(id)?.sources||[]));
