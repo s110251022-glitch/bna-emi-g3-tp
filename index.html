@@ -1501,8 +1501,8 @@ header.top .menu-btn,header.top .home-btn{border-color:transparent!important}
 @media (min-width:761px){body:not(.side-on) .pflip:not([hidden]){display:inline-flex}}
 .pf-a{display:inline-grid;place-items:center;width:30px;height:30px;font-size:22px;line-height:1;color:var(--ink)!important;text-decoration:none!important;border-radius:6px}
 .pf-a:hover{background:var(--surface-2)}.pf-a.off{visibility:hidden}
-.pf-cur{all:unset;cursor:pointer;padding:5px 10px;font-size:15px;font-weight:700;color:var(--ink);border-radius:6px;white-space:nowrap}
-.pf-cur:hover,.pf-cur[aria-expanded="true"]{background:var(--surface-2)}.pf-cur span{font-size:11px;color:var(--ink-3)}
+.pf-cur{all:unset;cursor:default;padding:5px 10px;font-size:15px;font-weight:700;color:var(--ink);border-radius:6px;white-space:nowrap}
+.pf-cur span{font-size:11px;color:var(--ink-3)}
 .pf-cur:focus-visible,.pf-a:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
 .pf-list{position:absolute;left:18px;top:calc(100% + 10px);z-index:60;min-width:240px;margin:0;padding:6px 0;list-style:none;background:var(--surface);border:1px solid var(--line-2);border-top:3px double var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.14)}
 .pf-list[hidden]{display:none}
@@ -3562,9 +3562,9 @@ function paintFlip(){
   const el=document.getElementById('pflip'); if(!el) return; const zh=S.lang==='zh'; const its=pgItems(); const i=its.findIndex(x=>x.on); const cur=its[i]||its[0];
   const prev=i>0?its[i-1]:null, next=i>=0&&i<its.length-1?its[i+1]:null; const open=el.dataset.open==='1';
   el.innerHTML=`<a class="pf-a${prev?'':' off'}" href="${prev?prev.href:'#'}" ${prev?'':'tabindex="-1" aria-hidden="true"'} aria-label="${prev?esc((zh?'上一版：':'Previous: ')+pgLab(prev)):''}" title="${prev?esc(pgLab(prev)):''}">‹</a>
-    <button type="button" class="pf-cur" data-act="pf-toggle" aria-expanded="${open}" aria-controls="pf-list">${esc(pgLab(cur))} <span aria-hidden="true">▾</span></button>
+    <span class="pf-cur" aria-current="page">${esc(pgLab(cur))}</span>
     <a class="pf-a${next?'':' off'}" href="${next?next.href:'#'}" ${next?'':'tabindex="-1" aria-hidden="true"'} aria-label="${next?esc((zh?'下一版：':'Next: ')+pgLab(next)):''}" title="${next?esc(pgLab(next)):''}">›</a>
-    <ol class="pf-list" id="pf-list" ${open?'':'hidden'}>${its.map(x=>`<li><a href="${x.href}" class="${x.on?'on':''}"${x.on?' aria-current="page"':''}><span class="pf-n">${esc(x.n)}</span>${esc(x.t)}</a></li>`).join('')}</ol>`;
+`;
   el.hidden=false;
 }
 function pfClose(){ const el=document.getElementById('pflip'); if(el&&el.dataset.open==='1'){ el.dataset.open=''; paintFlip(); } }
