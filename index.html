@@ -1565,7 +1565,7 @@ html main .team-list>li{border:0!important;border-radius:0!important;background:
 html main .tm-av{border-radius:0!important;background:transparent!important;border:1px solid var(--ink)!important;color:var(--ink)!important}
 
 /* 並排的報紙欄之間加淺色直線 */
-@media (min-width:761px){html main .grid.g2:has(>div.card:not(.click)),html main .grid.g3:has(>div.card:not(.click)){column-gap:0!important}html main .grid.g2>div.card:not(.click),html main .grid.g3>div.card:not(.click){padding-right:20px!important}html main .grid.g2>div.card:not(.click)+div.card:not(.click),html main .grid.g3>div.card:not(.click)+div.card:not(.click){border-left:1px solid var(--line-2)!important;padding-left:20px!important}}
+@media (min-width:761px){html main .grid.g2:has(>div.card:not(.click)),html main .grid.g3:has(>div.card:not(.click)){column-gap:0!important}html main .grid.g2>div.card:not(.click),html main .grid.g3>div.card:not(.click){padding-right:20px!important}html main .grid.g2>div.card:not(.click)+div.card:not(.click),html main .grid.g3>div.card:not(.click)+div.card:not(.click){position:relative;padding-left:20px!important}html main .grid.g2>div.card:not(.click)+div.card:not(.click)::before,html main .grid.g3>div.card:not(.click)+div.card:not(.click)::before{content:"";position:absolute;left:0;top:16px;bottom:0;width:1px;background:var(--line-2)}}
 </style>
 </head>
 <body>
