@@ -1605,6 +1605,32 @@ html[data-theme="dark"] .card,html[data-theme="dark"] .kt,html[data-theme="dark"
 /* 提醒框：報紙「閱讀提醒」樣式（取代黃色警告框） */
 .warnline{background:transparent!important;color:var(--ink-2)!important;border-radius:0!important;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);padding:8px 2px!important;font-size:13.5px!important}
 .warnline .wl-k{color:var(--ink);font-weight:700;margin-right:10px;padding-right:10px;border-right:1px solid var(--line-2);white-space:nowrap}
+
+/* ---- 子分頁：章節進度線 ---- */
+.chap{display:block;margin:6px 0 4px;padding:14px 0 6px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line-2)}
+.ch-ends{display:flex;flex-direction:column;gap:6px;padding-top:4px;min-width:84px}
+.ch-ends.r{text-align:right}
+.ch-end{font-size:13.5px;color:var(--ink-2)!important;text-decoration:none!important;border-bottom:1px dotted var(--line-2);align-self:flex-start}
+.ch-ends.r .ch-end{align-self:flex-end}
+.ch-end:hover{color:var(--ink)!important;border-bottom-color:var(--ink)}
+.ch-end.on{color:var(--news-red)!important;font-weight:700;border-bottom:2px solid var(--news-red)}
+.ch-line{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.ch-line li{position:relative;text-align:center}
+.ch-line li::before{content:"";position:absolute;top:13px;left:-50%;width:100%;height:2px;background:var(--line-2);z-index:0}
+.ch-line li:first-child::before{display:none}
+.ch-line li.done::before,.ch-line li.on::before{background:var(--news-red)}
+.ch-line li.done+li.on::before{background:var(--news-red)}
+.ch-line a{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 4px 6px;color:var(--ink)!important;text-decoration:none!important}
+.ch-dot{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ink);font-size:13px;font-weight:700;transition:transform .15s}
+.ch-line li.done .ch-dot{background:var(--news-red);border-color:var(--news-red);color:#fff}
+.ch-line li.on .ch-dot{background:var(--news-red);border-color:var(--news-red);color:#fff;transform:scale(1.15)}
+.ch-t{font-size:14.5px;font-weight:700;line-height:1.3}
+.ch-line li.on .ch-t{color:var(--news-red)}
+.ch-s{font-size:12px;color:var(--ink-3);line-height:1.35}
+.ch-line li.on .ch-s{color:var(--news-red)}
+.ch-line a:hover .ch-dot{transform:scale(1.12)}
+.ch-line a:hover .ch-t{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){.chap{overflow-x:auto;scrollbar-width:none;margin-left:-4px;margin-right:-4px}.chap::-webkit-scrollbar{display:none}.chap .ch-line{grid-template-columns:repeat(var(--n),minmax(100px,1fr))}.chap .ch-t{white-space:nowrap}.ch-ends{flex-direction:row;justify-content:space-between;min-width:0;order:-1}.ch-ends.r{order:2;justify-content:flex-end}.ch-s{display:none}.ch-t{font-size:12.5px}.ch-dot{width:24px;height:24px;font-size:12px}.ch-line li::before{top:11px}}
 </style>
 </head>
 <body>
@@ -1999,6 +2025,7 @@ function render(){if(window.Chart&&!Chart.__tf){try{Chart.defaults.font.family=g
   else if(r==='glossary'||r.startsWith('glossary-')) html=viewGlossary(r.startsWith('glossary-')?r.slice(9):null);
   else html=`<div class="empty">${esc(L().notFound)}</div>`;
   main.innerHTML = html;
+  { const c=main.querySelector('.chap .ch-line li.on'); if(c&&window.innerWidth<=760){ const nav=c.closest('.chap'); nav.scrollLeft=Math.max(0,c.offsetLeft-nav.clientWidth/2+c.offsetWidth/2); } }
   if(S.flipDir){ const d=S.flipDir; S.flipDir=null; main.classList.remove('flip-in-next','flip-in-prev'); void main.offsetWidth; main.classList.add('flip-in-'+d); setTimeout(()=>main.classList.remove('flip-in-'+d),400); }
   if(!/^(review|event-)/.test(r)) main.insertAdjacentHTML('beforeend',pgNavHTML());
   if(r==='news'||r.startsWith('news-')||r.startsWith('event-')) { renderNewsList(); drawNewsCharts(); }
@@ -2383,7 +2410,20 @@ const FIN_META={overview:['','KPI 總覽','全部指標一覽','KPI overview','A
   ops:['5','營運與競爭','門市規模、對手比較與五力','Operations & competitors','Stores, rivals and Five Forces'],
   desk:['6','投資人儀表','指標走勢與情境試算','Investor desk','Indicator trends & what-if'],
   verify:['','驗證與來源','資料怎麼核對？','Verification & sources','How the data was checked']};
+const CHAP_ON=true; // 子分頁「章節進度線」：待負責組員確認後改 true
+function chapIcon(href){
+  if(/-overview$/.test(href)) return '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="2" y="2" width="5" height="5" fill="currentColor"/><rect x="9" y="2" width="5" height="5" fill="currentColor"/><rect x="2" y="9" width="5" height="5" fill="currentColor"/><rect x="9" y="9" width="5" height="5" fill="currentColor"/></svg>';
+  if(/-(verify|method)$/.test(href)) return '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.2 10.2 14 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  return '—';
+}
+function chapTabsHTML(items){
+  const zh=S.lang==='zh'; const ai=items.findIndex(it=>it.on);
+  return `<nav class="chap" aria-label="${zh?'章節':'Chapters'}">
+    <ol class="ch-line" style="--n:${items.length}">${items.map((it,i)=>`<li class="${i<ai?'done':''}${i===ai?' on':''}${it.n?'':' ch-x'}"><a href="${esc(it.href)}"${it.on?' aria-current="page"':''}><span class="ch-dot">${it.n?esc(it.n):chapIcon(it.href)}</span><span class="ch-t">${esc(it.t)}</span><span class="ch-s">${it.on?(zh?'目前在這裡':'You are here'):esc(it.s)}</span></a></li>`).join('')}</ol>
+  </nav>`;
+}
 function subTabsHTML(items){
+  if(CHAP_ON) return chapTabsHTML(items);
   return `<nav class="stabs" role="tablist" aria-label="${S.lang==='zh'?'分頁':'Sections'}">${items.map(it=>`<a href="${esc(it.href)}" role="tab" aria-selected="${it.on}" class="st ${it.on?'on':''}"><span class="st-n ${it.n?'':'blank'}">${it.n?esc(it.n):'—'}</span><span class="st-txt"><span class="st-t">${esc(it.t)}</span><span class="st-s">${esc(it.s)}</span></span></a>`).join('')}</nav>`;
 }
 /* ==== 投資人儀表：追蹤指標燈號 + 情境試算器；新聞→財報影響路徑 (2026-12-08) ==== */
