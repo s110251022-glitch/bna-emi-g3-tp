@@ -207,7 +207,7 @@ header.top nav.tabs{display:none!important}
 .af-key .af-chip.hu{margin-left:8px}
 .af-chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;line-height:1.6;white-space:nowrap}
 .af-chip.ai{background:var(--brand-orange-soft);color:color-mix(in srgb,var(--brand-orange) 60%,var(--ink))}
-.af-chip.hu{background:var(--accent-soft);color:var(--accent-ink)}
+.af-chip.hu{background:var(--ink);color:var(--surface)}
 .af-steps{list-style:none;margin:0;padding:0;position:relative}
 .af-r{position:relative;padding:0 0 14px 38px}
 .af-r::before{content:"";position:absolute;left:13px;top:28px;bottom:0;width:2px;background:var(--line)}
@@ -217,7 +217,7 @@ header.top nav.tabs{display:none!important}
 .af-n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--ink-2)}
 .af-l{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:start;padding:8px 12px;border-left:3px solid;margin-top:6px;background:var(--surface)}
 .af-l.ai{border-color:var(--brand-orange);background:color-mix(in srgb,var(--brand-orange-soft) 55%,var(--surface))}
-.af-l.hu{border-color:var(--accent);background:color-mix(in srgb,var(--accent-soft) 55%,var(--surface))}
+.af-l.hu{border-color:var(--ink-2);background:var(--surface-2)}
 .af-l .af-chip{justify-self:start;margin-top:2px}
 .af-l p{margin:0;line-height:1.65}
 .af-sched{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
@@ -1380,7 +1380,7 @@ const SEED = {"events": [{"id": "e-20261119-jetmall-aerotropolis", "event_date":
 const U = {
  zh:{
   title:"7-ELEVEN Taiwan 商業新聞分析", sub:"第 3 組 · 課程專題",
-  nav:{home:"首頁",bmc:"商業模式 BMC",pestel:"PESTEL",finance:"Financial BI",news:"News DA",weekly:"每週情報",glossary:"詞彙表",review:"審核"},
+  nav:{home:"首頁",bmc:"商業模式 BMC",pestel:"PESTEL",finance:"Financial BI",news:"News DA",weekly:"每週情報",glossary:"詞彙表",about:"團隊與方法",review:"審核"},
   lastUpdate:"最後資料更新", reviewState:"分析審核", srcLive:"資料來源：即時資料庫", srcSnap:"資料來源：已發布快照", lastRun:"最近一次 Agent 執行",
   ok:"成功", failed:"失敗", loading:"連線資料庫中…", dbSlow:"資料庫暫時無法連線，先顯示已發布快照；資料可能不是最新。",
   updateFailed:(a,b)=>`最近一次更新失敗（${a}）。以下保留上次成功發布的內容與時間（${b}）。`,
@@ -1425,7 +1425,7 @@ const U = {
  },
  en:{
   title:"7-ELEVEN Taiwan Business News Analysis", sub:"Group 3 · course project",
-  nav:{home:"Home",bmc:"Business Model",pestel:"PESTEL",finance:"Financial BI",news:"News DA",weekly:"Weekly Intelligence",glossary:"Glossary",review:"Review"},
+  nav:{home:"Home",bmc:"Business Model",pestel:"PESTEL",finance:"Financial BI",news:"News DA",weekly:"Weekly Intelligence",glossary:"Glossary",about:"Team & Methods",review:"Review"},
   lastUpdate:"Last data update", reviewState:"Analysis review", srcLive:"Source: live database", srcSnap:"Source: published snapshot", lastRun:"Last Agent run",
   ok:"success", failed:"failed", loading:"Connecting to database…", dbSlow:"The database can't be reached yet; showing the published snapshot, which may be out of date.",
   updateFailed:(a,b)=>`The latest update failed (${a}). Showing the last successfully published content from ${b}.`,
@@ -1696,6 +1696,7 @@ function routeLabel(r){ const zh=S.lang==='zh';
   if(r.startsWith('weekly')) return zh?'每週情報':'Weekly brief';
   if(r.startsWith('glossary')) return zh?'詞彙表':'Glossary';
   if(r.startsWith('insight-')) return 'Key Insights';
+  if(r==='about') return zh?'團隊與方法':'Team & Methods';
   return zh?'上一頁':'Previous page'; }
 function backNavHTML(fbHref,fbLabel){ const cur=route().name; const prev=S.nav.length>=2?S.nav[S.nav.length-2]:null; const zh=S.lang==='zh';
   if(prev&&prev!==cur){ const goesFb=('#'+prev)===fbHref;
@@ -1727,6 +1728,7 @@ function render(){
   else if(r==='weekly'||r.startsWith('weekly-')) html=viewWeekly(r.startsWith('weekly-')?r.slice(7):null);
   else if(r.startsWith('insight-')) html=viewInsight(r.slice(8));
   else if(r==='review') html=viewReview();
+  else if(r==='about') html=viewAbout();
   else if(r==='glossary'||r.startsWith('glossary-')) html=viewGlossary(r.startsWith('glossary-')?r.slice(9):null);
   else html=`<div class="empty">${esc(L().notFound)}</div>`;
   main.innerHTML = html;
@@ -1802,7 +1804,7 @@ function agentFlowHTML(){
   const rv=Object.values(S.reviews||{}); const nA=rv.filter(r=>r.status==='approved').length, nR=rv.filter(r=>r.status==='rejected').length;
   const stat=(v,l)=>`<div class="af-s"><b>${v}</b><span>${l}</span></div>`;
   const ai=zh?'AI':'AI', hu=zh?'組員':'Members';
-  return `<details class="card mfold af" style="margin-top:22px" ${S.afOpen?'open':''} ontoggle="S.afOpen=this.open"><summary><div class="mf-t"><h3>${esc(tx(F.title))}</h3><div class="mf-cap">${esc(tx(F.lead))}</div>
+  return `<details class="card mfold af" style="margin-top:22px" ${S.afOpen!==false?'open':''} ontoggle="S.afOpen=this.open"><summary><div class="mf-t"><h3>${esc(tx(F.title))}</h3><div class="mf-cap">${esc(tx(F.lead))}</div>
     <div class="af-key" aria-hidden="true"><span class="af-chip ai">${ai}</span>${zh?'找資料、寫初稿':'finds and drafts'}<span class="af-chip hu">${hu}</span>${zh?'判斷、核准':'judges and approves'}</div></div><span class="chev" aria-hidden="true">▾</span></summary><div class="mfold-body">
     <ol class="af-steps">${F.steps.map(s=>`<li class="af-r"><div class="af-h"><span class="af-n">${s.n}</span><b>${esc(tx(s.name))}</b></div>
       <div class="af-l ai"><span class="af-chip ai">${ai}</span><p>${esc(tx(s.ai))}</p></div>
@@ -1828,6 +1830,15 @@ function conclusionHTML(){
       <p class="ed-w"><b>${zh?'接下來追蹤':'Watch next'}：</b>${esc(tx(C.watch))} <a href="${esc(C.watch_href)}">${esc(tx(C.watch_lk))}</a></p></div>
   </section>`;
 }
+function viewAbout(){
+  const zh=S.lang==='zh'; const m=S.data.meta||{}; const fails=(m.failures||[]);
+  return `<h1>${zh?'團隊與方法':'Team & Methods'}</h1>
+  <p class="lede">${zh?'這個網站由誰製作、資料怎麼來、AI 和組員各負責什麼。':'Who built this site, where the data comes from, and what the AI and the group members each do.'}</p>
+  ${teamHTML()}
+  ${agentFlowHTML()}
+  <h2>${esc(L().failures)}</h2>
+  <div class="card">${fails.length?`<ul class="clean small">${fails.slice(-5).reverse().map(f=>`<li><b>${esc(fmtDT(f.at))}</b> · ${esc(tx(f.reason)||f.reason)}</li>`).join('')}</ul>`:`<p class="small muted">${esc(L().noFailures)}</p>`}</div>`;
+}
 function viewHome(){
   const d=S.data; const ins=[...(d.insights||[])].filter(i=>i.home!==false&&!rejHide(effStatus('insight',i.id,i.status))).sort((a,b)=>(a.order||0)-(b.order||0));
   const wk=[...(d.weekly||[])].sort((a,b)=>b.start.localeCompare(a.start));
@@ -1852,11 +1863,7 @@ function viewHome(){
     <p style="margin:10px 0 0">${esc(tx(cur.summary))}</p>
   </div>`:`<div class="empty">—</div>`}
 
-  ${agentFlowHTML()}
-
-  <h2>${esc(L().failures)}</h2>
-  <div class="card">${fails.length?`<ul class="clean small">${fails.slice(-5).reverse().map(f=>`<li><b>${esc(fmtDT(f.at))}</b> · ${esc(tx(f.reason)||f.reason)}</li>`).join('')}</ul>`:`<p class="small muted">${esc(L().noFailures)}</p>`}</div>
-  ${teamHTML()}${legendHTML()}`;
+  ${legendHTML()}`;
 }
 function legendHTML(){ const zh=S.lang==='zh'; return `<div class="legend" style="margin-top:18px"><b>${S.reviewMode?esc(L().legend):(zh?'來源等級':'Source tiers')}：</b>${S.reviewMode?`${statusBadge('verified')}${statusBadge('single_source')}${statusBadge('conflict')}${statusBadge('unverified')}${kindBadge('fact')}${kindBadge('interp')}${kindBadge('hypothesis')}${statusBadge('pending')}${statusBadge('approved')}`:''}<span><span class="tier">A</span>${S.lang==='zh'?'官方':'official'} <span class="tier">B</span>${S.lang==='zh'?'可信媒體／研究':'credible media'} <span class="tier">C</span>${S.lang==='zh'?'社群（不可單獨證實）':'community (never sole proof)'}</span></div>`; }
 
@@ -3118,6 +3125,7 @@ const NAV_IC={
  weekly:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
  glossary:'<path d="M5 5a2 2 0 0 1 2-2h12v16H7a2 2 0 0 0-2 2z"/><path d="M5 19V5M9 7h6"/>',
  review:'<circle cx="12" cy="12" r="8"/><path d="M8.5 12.5l2.3 2.3 4.7-5"/>',
+ about:'<circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.3"/><path d="M15.5 14a4.5 4.5 0 0 1 5 5"/>',
  trend:'<path d="M4 19h16"/><path d="M5 15l4-4 3 3 6-6"/>',
  tags:'<path d="M4 12V5h7l8 8-7 7z"/><circle cx="8" cy="9" r="1.2"/>',
  info:'<circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8h.01"/>'};
@@ -3133,7 +3141,7 @@ window.addEventListener('resize', syncHdr);
 try{ if(lsGet('bna-side2')!=='off') document.body.classList.add('side-on'); }catch(e){ document.body.classList.add('side-on'); }
 function menuItems(){
   const r=route().name;
-  const keys=['home','pestel','bmc','finance','news','weekly','glossary'].concat(S.reviewMode?['review']:[]);
+  const keys=['home','pestel','bmc','finance','news','weekly','glossary','about'].concat(S.reviewMode?['review']:[]);
   const cur = r.startsWith('glossary')?'glossary':r.startsWith('insight')?'home':r.startsWith('weekly')?'weekly':r.startsWith('event')||r.startsWith('news')?'news':r.startsWith('bmc')?'bmc':r.startsWith('pestel')?'pestel':r.startsWith('finance')?'finance':r;
   let n=0;
   return keys.map(k=>({href:'#'+k, on:cur===k, n: k==='home'?'⌂':(k==='review'?'✓':String(++n)), zh:U.zh.nav[k], en:U.en.nav[k], ic:k}));
