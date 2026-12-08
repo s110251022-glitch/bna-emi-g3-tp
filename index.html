@@ -1723,7 +1723,7 @@ function render(){
   else if(r==='bmc'||r.startsWith('bmc-')) html=viewBMC(r.startsWith('bmc-')?r.slice(4):null);
   else if(r==='pestel'||r.startsWith('pestel-')) html=viewPESTEL(r.startsWith('pestel-')?r.slice(7):null);
   else if(r==='finance'||r.startsWith('finance-')) { if(r.startsWith('finance-')) S.finTab=r.slice(8); html=viewFinance(); }
-  else if(r==='news'||r.startsWith('news-')) { const t=r==='news'?'overview':r.slice(5); S.daTab=DA_TABS.includes(t)?t:'overview'; html=viewNews(); }
+  else if(r==='news'||r.startsWith('news-')) { const t=r==='news'?'log':r.slice(5); S.daTab=DA_TABS.includes(t)?t:'log'; html=viewNews(); }
   else if(r.startsWith('event-')) { html=viewNews(); }
   else if(r==='weekly'||r.startsWith('weekly-')) html=viewWeekly(r.startsWith('weekly-')?r.slice(7):null);
   else if(r.startsWith('insight-')) html=viewInsight(r.slice(8));
@@ -2681,7 +2681,7 @@ function drawFinanceCharts(){
 
 /* ---------------- News DA ---------------- */
 function viewNews(){
-  const zh=S.lang==='zh'; const tab=DA_TABS.includes(S.daTab)?S.daTab:'overview';
+  const zh=S.lang==='zh'; const tab=DA_TABS.includes(S.daTab)?S.daTab:'log';
   const tabs=subTabsHTML(DA_TABS.map(k=>{ const m=daMeta(k); return {href:'#news-'+k, on:tab===k, n:m.n, t:m.t, s:m.s}; }));
   return `<h1>News DA</h1>
   <div style="margin:12px 0 0">${tabs}</div>
@@ -3223,7 +3223,7 @@ try{ if(ttsOK()) speechSynthesis.addEventListener('voiceschanged',()=>{ if(S.tts
 
 /* ---------------- TP-DA (News DA) ---------------- */
 let DA_PFX='news-';
-const DA_TABS=['overview','log','trend','bmc','counts','method'];
+const DA_TABS=['log','trend','bmc','counts','method'];
 const DA_META={overview:['','總覽','TP-DA 做了什麼？','Overview','What TP-DA covers'],
   log:['1','標籤新聞紀錄','發生了什麼事？','Tagged log','What happened?'],
   trend:['2','季度趨勢','新聞量怎麼變？','Quarterly trend','How coverage moved'],
