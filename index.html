@@ -1672,6 +1672,19 @@ html[data-theme="dark"] .card,html[data-theme="dark"] .kt,html[data-theme="dark"
 .filters .chip[aria-pressed="true"]{color:var(--news-red)!important;font-weight:700;border-bottom-color:var(--news-red)!important;background:transparent!important}
 .filters .row+.row{width:100%;padding-top:8px;border-top:1px dotted var(--line-2)}
 .filters .btn{border-radius:2px!important}
+
+/* ==== News × BMC 主題：報紙專題欄 ==== */
+html main details.card.nb-card{background:transparent!important;border:0!important;border-top:2px solid var(--ink)!important;border-radius:0!important;box-shadow:none!important;padding:14px 2px 16px!important;margin-top:22px!important}
+html main details.card.nb-card>summary:hover h3{text-decoration:underline;text-underline-offset:4px}
+.nb-card .nb-sum .small.muted:first-child{color:var(--news-red)!important;font-weight:700;letter-spacing:.04em;font-size:12.5px!important}
+.nb-card h3{font-size:21px!important;line-height:1.4}
+.nb-card .nb-q{font-size:15px!important;color:var(--ink-2)}
+.nb-card .nb-hint{font-size:13px!important;color:var(--ink-2)!important;border-bottom:1px solid var(--line-2);padding-bottom:1px}
+.nb-card .nb-hint::after{content:" ▸"}
+.nb-card .nb-chev{width:26px;height:26px;display:inline-grid!important;place-items:center;border:1px solid var(--line-2);border-radius:2px}
+.nb-trend b{border-radius:0!important}
+.nb-sec>.lab{border-left:0!important;padding-left:0!important;border-bottom:1px solid var(--line-2);padding-bottom:6px}
+html main .btn.small{border-radius:2px!important}
 </style>
 </head>
 <body>
@@ -3363,7 +3376,7 @@ function newsBMCHTML(){
    <div class="row" style="margin-top:8px"><button class="btn small" type="button" onclick="document.querySelectorAll('#news-bmc details.nb-card').forEach(d=>{d.open=true;(S.nbOpen=S.nbOpen||{})[d.dataset.id]=true})">${zh?'全部展開':'Expand all'}</button><button class="btn small" type="button" onclick="document.querySelectorAll('#news-bmc details.nb-card').forEach(d=>{d.open=false;(S.nbOpen=S.nbOpen||{})[d.dataset.id]=false})">${zh?'全部收合':'Collapse all'}</button></div>
    ${m.discussion.map(c=>{ const s2=effStatus('newsbmc',c.id,'pending'); const bm=(c.bmc||[]).map(id=>esc(tx(((S.data.bmc||[]).find(b=>b.id===id)||{}).name)||id)).join(zh?'、':', '); return `<details class="card nb-card" id="nb-${esc(c.id)}" data-id="${esc(c.id)}" ${(S.nbOpen||{})[c.id]?'open':''} ontoggle="(S.nbOpen=S.nbOpen||{})['${esc(c.id)}']=this.open">
      <summary class="nb-sum"><div class="row space" style="align-items:flex-start"><div><div class="small muted">${zh?'新聞 × BMC':'News × BMC'} · ${bm}</div><h3 style="margin:2px 0 0">${esc(tx(c.title))}</h3></div><div class="row" style="gap:6px;flex-wrap:nowrap">${statusBadge(s2)}<span class="nb-chev" aria-hidden="true">▾</span></div></div>
-     <p class="nb-q small">${esc(tx(c.question))}</p><span class="nb-hint small muted">${zh?'點擊展開／收合':'Click to expand / collapse'}</span></summary>
+     <p class="nb-q small">${esc(tx(c.question))}</p><span class="nb-hint small muted">${zh?'展開分析':'Read the analysis'}</span></summary>
      <div class="nb-body">
      ${trend(c)}
      <div class="row" style="margin-top:10px"><span class="small muted">BMC：</span>${(c.bmc||[]).map(id=>`<a class="badge b-acc" href="#bmc-${esc(id)}">${esc(tx(((S.data.bmc||[]).find(b=>b.id===id)||{}).name)||id)}</a>`).join('')}</div>
