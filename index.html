@@ -1736,6 +1736,8 @@ function render(){
   if(r==='finance'||r.startsWith('finance-')) drawFinanceCharts();
   if(r==='glossary'||r.startsWith('glossary-')){ renderGlossaryList(); if(r.startsWith('glossary-')){ const id=r.slice(9); setTimeout(()=>{ const c=document.getElementById('gl-'+id); if(c){ const hd=document.querySelector('header.top'); window.scrollTo({top:c.getBoundingClientRect().top+window.scrollY-((hd&&hd.offsetHeight)||0)-12, behavior:'smooth'}); c.classList.add('gl-flash'); setTimeout(()=>c.classList.remove('gl-flash'),1600); } },30); } }
   { const its=menuItems(); const i=its.findIndex(x=>x.on&&(x.href==='#'+r||/^(news|finance)-/.test(r))); const h=main.querySelector('h1'); if(i>0&&h&&!h.querySelector('.h1-n')){ h.insertAdjacentHTML('afterbegin',`<span class="h1-n" aria-hidden="true">${i}.</span>`); h.classList.add('h1-num'); } }
+  { const sec=x=>!x?'':(x.startsWith('event-')||x.startsWith('da-'))?'news':x.split('-')[0]; const prev=S.nav.length>=2?S.nav[S.nav.length-2]:null;
+    if(r!=='home'&&prev&&sec(prev)!==sec(r)&&!main.querySelector('.backnav')){ const zh=S.lang==='zh'; main.insertAdjacentHTML('afterbegin',`<div class="backnav"><button type="button" class="btn small back-main" data-act="goback">← ${esc((zh?'返回 ':'Back to ')+routeLabel(prev))}</button></div>`); } }
   glClose(); glAnnotate(main); a11yTips(main); a11yTips(document.getElementById('modal'));
   if(S.jumpTo&&r==='bmc'){ const id=S.jumpTo; S.jumpTo=null; setTimeout(()=>{ const c=document.getElementById(id); if(c){ const hd=document.querySelector('header.top'); window.scrollTo({top:c.getBoundingClientRect().top+window.scrollY-((hd&&hd.offsetHeight)||0)-12,behavior:'smooth'}); } },60); }
   ttsAfterRender(r); saveLast();
