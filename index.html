@@ -1556,6 +1556,13 @@ html.proj .hero2-h.en br{display:none}
 .ki-col .meta{font-size:12.5px!important;color:var(--ink-3)!important}
 @media (max-width:760px){.ks-strip{grid-template-columns:1fr!important}.ks-strip .hk{border-left:0!important;border-top:1px solid var(--line)!important;padding:12px 2px!important}.ks-strip .hk:first-child{border-top:0!important}
  .ki-cols{grid-template-columns:1fr}.ki-col{border-left:0;border-top:1px solid var(--line-2);padding:14px 2px}.ki-col:first-child{border-top:0}}
+
+/* ==== 報紙風卡片：閱讀用去框加欄頭線；操作用保留框但改直角 (2026-12-09) ==== */
+:root{--radius:3px}
+html main div.card:not(.click):not(.ring-card):not(.c100):not(.pv):not(.ff),html main section.card{background:transparent!important;border:0!important;border-top:2px solid var(--ink)!important;border-radius:0!important;box-shadow:none!important;padding:14px 2px 18px!important}
+html main details.card,html main a.card,html main .card.click,html main .card.ring-card,html main .card.c100,html main .card.pv,html main .card.ff{border-radius:3px!important;box-shadow:none!important}
+html main .team-list>li{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;border-top:1px solid var(--line-2)!important;padding:12px 2px!important}
+html main .tm-av{border-radius:0!important;background:transparent!important;border:1px solid var(--ink)!important;color:var(--ink)!important}
 </style>
 </head>
 <body>
