@@ -1380,11 +1380,12 @@ header.top .set-pop .theme-btn .tl-txt{display:inline!important}
 --brand-orange:#b9b9b9;--brand-orange-soft:#33363a;--hz-tint:#33373c;--hz-q:#ef5a63;--fold-ink:#e8e8e8;--fold-mark:#d0d0d0}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--news-red:#ef5a63;--news-red-soft:#3a1d20;--accent:#ececec;--accent-soft:#33363a;--accent-ink:#f2f2f2;--on-accent:#111;
 --brand-orange:#b9b9b9;--brand-orange-soft:#33363a;--hz-tint:#33373c;--hz-q:#ef5a63;--fold-ink:#e8e8e8;--fold-mark:#d0d0d0}}
-header.top{box-shadow:none!important;border-bottom:3px double var(--ink)!important}
-:root[data-theme="dark"] header.top{border-bottom:3px double #cfcfcf!important}
+header.top{box-shadow:none!important;border-bottom:0!important}
+header.top::after{content:"";position:absolute;left:var(--rule-x,0px);right:0;bottom:-3px;border-bottom:3px double var(--ink);pointer-events:none}
+@media (min-width:761px){body.side-on header.top::after{left:var(--side-w)}}
+:root[data-theme="dark"] header.top::after{border-bottom-color:#cfcfcf}
 header.top .btn{border-color:var(--ink)!important}
-header.top .menu-btn,header.top .home-btn{border:1px solid var(--ink)!important;border-radius:8px}
-:root[data-theme="dark"] header.top .menu-btn,:root[data-theme="dark"] header.top .home-btn{border-color:#cfcfcf!important}
+header.top .menu-btn,header.top .home-btn{border-color:transparent!important}
 .hero2-h em{color:var(--news-red)!important}
 .h1-n,.sn-list a.on .sn-n,.sn-list a.on{color:var(--news-red)!important}
 .tab-banner{background:var(--surface-2)!important;border-color:var(--line)!important}
@@ -3421,7 +3422,9 @@ function menuOpen(){ const m=document.getElementById('side-menu'); if(!m) return
 function menuClose(focusBtn){ const m=document.getElementById('side-menu'); if(!m||m.hidden) return; m.classList.remove('open'); document.body.classList.remove('menu-open'); const b=document.getElementById('menu-btn'); if(b) b.setAttribute('aria-expanded','false'); setTimeout(()=>{ m.hidden=true; },220); if(focusBtn&&b) b.focus(); }
 function paintToTop(){ const b=document.getElementById('to-top'); if(!b) return; const zh=S.lang==='zh'; b.textContent='↑'; b.setAttribute('aria-label',zh?'回到頁面頂端':'Back to top'); b.title=b.getAttribute('aria-label'); b.hidden = window.scrollY < 600; }
 window.addEventListener('scroll',()=>{ const b=document.getElementById('to-top'); if(b){ const h=window.scrollY<600; if(b.hidden!==h) b.hidden=h; } },{passive:true});
-function paintSetBtn(){ const b=document.getElementById('set-btn'); if(!b) return; const zh=S.lang==='zh'; const open=!document.getElementById('set-pop').hidden;
+function syncRule(){ try{ const b=document.getElementById('brand-home'), h=document.querySelector('header.top'); if(b&&h) h.style.setProperty('--rule-x',Math.round(b.getBoundingClientRect().left-h.getBoundingClientRect().left)+'px'); }catch(e){} }
+window.addEventListener('resize',syncRule);
+function paintSetBtn(){ syncRule(); const b=document.getElementById('set-btn'); if(!b) return; const zh=S.lang==='zh'; const open=!document.getElementById('set-pop').hidden;
   b.innerHTML=`<span class="ti" aria-hidden="true">⚙</span><span class="tl-txt">${zh?'設定':'Settings'}</span>`; b.setAttribute('aria-expanded',open); b.setAttribute('aria-label',zh?'語言、語音導覽與外觀設定':'Language, audio guide and appearance'); b.title=b.getAttribute('aria-label');
   const k={lang:zh?'語言':'Language',tts:zh?'語音導覽':'Audio guide',theme:zh?'外觀':'Appearance'}; for(const x in k){ const e=document.getElementById('set-k-'+x); if(e) e.textContent=k[x]; } }
 function setPop(on){ const p=document.getElementById('set-pop'); if(!p) return; p.hidden=!on; paintSetBtn(); if(on){ const f=p.querySelector('button[aria-pressed="false"],button'); f&&f.focus(); } }
