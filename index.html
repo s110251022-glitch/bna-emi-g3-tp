@@ -1601,6 +1601,10 @@ html[data-theme="dark"] .card,html[data-theme="dark"] .kt,html[data-theme="dark"
 
 /* PESTEL 分頁按鈕文字置中 */
 .ptab{text-align:center!important}
+
+/* 提醒框：報紙「閱讀提醒」樣式（取代黃色警告框） */
+.warnline{background:transparent!important;color:var(--ink-2)!important;border-radius:0!important;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);padding:8px 2px!important;font-size:13.5px!important}
+.warnline .wl-k{color:var(--ink);font-weight:700;margin-right:10px;padding-right:10px;border-right:1px solid var(--line-2);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1655,7 +1659,7 @@ const U = {
   module:{bmc:"BMC",pestel:"PESTEL",finance:"Financial BI",news:"News DA"},
   introTitle:"7-ELEVEN Taiwan 是什麼樣的生意？",
   intro:"台灣 7-ELEVEN 由統一超商（2912）經營，截至 2026 年 9 月底全台有 7,359 家實體門市。它的價值不只在賣商品，而是把門市網路、OPENPOINT 會員、寄取件與生活服務串在一起。本網站由 BNA Agent 每日蒐集公開來源，分成 PESTEL、BMC、Financial BI、News DA 四個角度分析，並清楚區分「已驗證事實」與「待審的小組解讀」。",
-  keyInsights:"Key Insights", keyInsightsSub:"跨模組的重要發現（需組員審核後才算正式結論）",
+  keyInsights:"重點洞察", keyInsightsSub:"跨模組的重要發現（需組員審核後才算正式結論）",
   weeklyTitle:"每週情報", openReport:"開啟完整週報", archive:"歷史週報",
   modules:"四大分析模組", moduleDesc:{bmc:"九大區塊，聚焦顧客關係（CR）與通路（CH）",pestel:"外部環境六面向，優先 S／T／E",finance:"營收、獲利能力、營運指標",news:"事件時間軸、搜尋與篩選"},
   videoTitle:"兩分鐘雙語公司介紹影片", videoWorking:"Beyond Convenience — The Business Behind 7-ELEVEN Taiwan",
@@ -1663,7 +1667,7 @@ const U = {
   agentTitle:"Agent 運作流程", runLog:"執行紀錄", failures:"更新失敗紀錄", noFailures:"目前沒有失敗紀錄。",
   steps:[["Search","依來源排程搜尋"],["Filter & Organize","去重、分類、保留來源與日期"],["Analyze","選主模組，必要時加次模組"],["Verification","檢查來源、日期、數字、單位、範圍"],["Risk Review","重大解讀送組員審核"],["Present","低風險事實自動發布"]],
   askTitle:"問 Agent", askHint:"根據網站目前收錄的資料回答，並標示事實或解讀。例如：「統一超前三季獲利為什麼成長比營收慢？」", askBtn:"送出", askNote:"AI 即時回答，未經組員審核；只根據本站收錄的紀錄。", askUnavailable:"AI 問答只在小組內部版本（claude.ai）提供；公開網站不串接任何 AI 服務，也不含 API 金鑰。網站其他內容都可正常使用。", asking:"思考中…",
-  scopeWarn:"注意：統一超商合併財報包含菲律賓 7-ELEVEN、康是美、星巴克、物流等事業，不可當作「台灣 7-ELEVEN 品牌」單獨的財務成果。",
+  scopeWarn:"統一超商合併財報包含菲律賓 7-ELEVEN、康是美、星巴克、物流等事業，不可當作「台灣 7-ELEVEN 品牌」單獨的財務成果。",
   overview:"KPI 總覽", revenue:"營收與成長", profit:"獲利能力", rs:"營收來源（RS）", cs:"成本結構（CS）", ops:"營運與競爭", verify:"驗證與來源", discuss:"趨勢 × 新聞 × BMC",
   entity:"報導主體", period:"期間", unit:"單位", sources:"來源", source:"來源",
   monthlyRev:"每月合併營收", yoy:"年增率（%）", tableView:"表格檢視", chartView:"圖表檢視",
@@ -1676,7 +1680,7 @@ const U = {
   eventDate:"事件日期", pubDate:"發布日期", org:"相關組織", relevance:"對 7-ELEVEN Taiwan 的意義", figures:"相關數字", primary:"主分析模組", secondary:"輔助模組", merged:n=>`已合併 ${n} 則報導`,
   close:"關閉", back:"返回", backCanvas:"返回 2. 商業模式 BMC", docChanges:"已記錄的變化", items:"分析要點", gaps:"證據缺口", bmcLinks:"相關 BMC 區塊",
   developments:"發展", implications:"潛在商業影響", responses:"公司回應（有證據者）", topics:"優先主題", prHigh:"優先深入", prMon:"持續監測",
-  keyFinding:"Key Finding", impact:"Business Impact", oppsRisks:"Opportunities & Risks", opps:"機會", risks:"風險", evidence:"Supporting Evidence", monitor:"What to Monitor", related:"Related Analyses", relatedHint:"點選展開說明（一次只展開一張）", goFull:"前往完整分析 →",
+  keyFinding:"關鍵發現", impact:"商業影響", oppsRisks:"機會與風險", opps:"機會", risks:"風險", evidence:"佐證資料", monitor:"追蹤重點", related:"相關分析", relatedHint:"點選展開說明（一次只展開一張）", goFull:"前往完整分析 →",
   keyDev:"Key Developments", busImp:"Business Implications", weekPeriod:"報告期間", generated:"產生時間", sparse:"本週重要事件不足，僅提供事實摘要，不另作推論。", currentWeek:"本週",
   reviewTitle:"審核佇列", reviewDesc:"依 PRD 風險分級：重大商業判斷、跨模組推論、數據衝突與週報解讀需組員審核。核准後才會在網站上標示為「已核准」。",
   approve:"核准", reject:"退回", resetReview:"改回待審", reviewedAt:"審核時間", by:"審核者", reviewOn:"審核模式：開", reviewOff:"審核模式", reviewNeedLogin:"需要可寫入權限（Contributor 以上）才能審核。",
@@ -1708,7 +1712,7 @@ const U = {
   agentTitle:"How the Agent works", runLog:"Run log", failures:"Update failures", noFailures:"No failures recorded.",
   steps:[["Search","Source-specific schedules"],["Filter & Organize","Dedupe, classify, keep sources & dates"],["Analyze","Primary module, secondary only if justified"],["Verification","Sources, dates, figures, units, scope"],["Risk Review","Major interpretations go to the group"],["Present","Low-risk facts auto-publish"]],
   askTitle:"Ask the Agent", askHint:"Answers from the records on this site and labels facts vs interpretations. E.g. 'Why did PCSC's profit grow slower than revenue in Q1–Q3?'", askBtn:"Ask", askNote:"Live AI answer, not reviewed by the group; based only on this site's records.", askUnavailable:"AI Q&A is only available in the group's internal version on claude.ai. The public site connects to no AI service and contains no API keys; everything else works as normal.", asking:"Thinking…",
-  scopeWarn:"Note: PCSC's consolidated statements include Philippine 7-ELEVEN, Cosmed, Starbucks Taiwan, logistics and more — they are not the standalone results of the Taiwan 7-ELEVEN brand.",
+  scopeWarn:"PCSC's consolidated statements include Philippine 7-ELEVEN, Cosmed, Starbucks Taiwan, logistics and more — they are not the standalone results of the Taiwan 7-ELEVEN brand.",
   overview:"KPI overview", revenue:"Revenue & growth", profit:"Profitability", rs:"Revenue Stream (RS)", cs:"Cost Structure (CS)", ops:"Operations & competitors", verify:"Verification & sources", discuss:"Trends × news × BMC",
   entity:"Reporting entity", period:"Period", unit:"Unit", sources:"Sources", source:"Source",
   monthlyRev:"Monthly consolidated revenue", yoy:"YoY growth (%)", tableView:"Table view", chartView:"Chart view",
@@ -2093,7 +2097,7 @@ function conclusionHTML(){
     <div class="ed-lab">${esc(tx(C.kicker))}${reviewControls('concl','main','pending',{inline:true})}</div>
     <div class="ed-body"><p class="ed-h">${esc(tx(C.answer))}</p>
       <ol class="ed-ol">${C.reasons.map(r=>`<li><b>${esc(tx(r.t))}</b> — ${esc(tx(r.d))} <a href="${esc(r.href)}">${esc(tx(r.lk))}</a></li>`).join('')}</ol>
-      <div class="ed-w"><b>${zh?'接下來追蹤':'Watch next'}：</b><a href="#finance-desk">${zh?'三個指標走勢與情境試算':'Indicator trends & what-if'}</a>${watchChipsHTML()}</div></div>
+      ${DESK_ON?`<div class="ed-w"><b>${zh?'接下來追蹤':'Watch next'}：</b><a href="#finance-desk">${zh?'三個指標走勢與情境試算':'Indicator trends & what-if'}</a>${watchChipsHTML()}</div>`:`<p class="ed-w"><b>${zh?'接下來追蹤':'Watch next'}：</b>${esc(tx(C.watch))} <a href="${esc(C.watch_href)}">${esc(tx(C.watch_lk))}</a></p>`}</div>
   </section>`;
 }
 function viewAbout(){
@@ -2326,7 +2330,7 @@ function pvOld(cur,st,srcAll,bmcName){ return `  <div class="card" style="margin
       <div><h3>${esc(L().implications)}</h3><ul class="clean">${(cur.implications||[]).map(i=>`<li>${stmtHTML(i,'pestel',cur.id)}</li>`).join('')||`<li class="muted small">${esc(L().insufficient)}</li>`}</ul>
       <h3 style="margin-top:12px">${esc(L().responses)}</h3><ul class="clean">${(cur.responses||[]).map(i=>`<li>${stmtHTML(i)}</li>`).join('')||`<li class="muted small">${esc(L().insufficient)}</li>`}</ul></div>
     </div>
-    ${cur.gaps?`<div class="warnline">⚠ ${esc(L().gaps)}：${esc(tx(cur.gaps))}</div>`:''}
+    ${cur.gaps?`<div class="warnline"><b class="wl-k">${wlK()}</b>${esc(L().gaps)}：${esc(tx(cur.gaps))}</div>`:''}
     <div class="row" style="margin-top:8px"><span class="small muted">${esc(L().bmcLinks)}：</span>${(cur.bmc_links||[]).map(id=>`<a class="badge b-acc" href="#bmc-${esc(id)}">${esc(bmcName(id))}</a>`).join('')}</div>
     ${sourcesHTML(srcAll)}
   </div>
@@ -2360,7 +2364,7 @@ function pvHTML(cur,st,srcAll,bmcName){
      <div class="pv-why-body">
        <h4>${zh?'分析（小組解讀）':'Analysis (group interpretation)'}</h4><ul class="clean">${(cur.implications||[]).map(i=>`<li>${stmtHTML(i,'pestel',cur.id)}</li>`).join('')||`<li class="muted small">${esc(L().insufficient)}</li>`}</ul>
        <h4>${esc(L().responses)}</h4><ul class="clean">${(cur.responses||[]).map(i=>`<li>${stmtHTML(i)}</li>`).join('')||`<li class="muted small">${esc(L().insufficient)}</li>`}</ul>
-       ${cur.gaps?`<div class="warnline">⚠ ${esc(L().gaps)}：${esc(tx(cur.gaps))}</div>`:''}
+       ${cur.gaps?`<div class="warnline"><b class="wl-k">${wlK()}</b>${esc(L().gaps)}：${esc(tx(cur.gaps))}</div>`:''}
      </div></details>
    <h3 class="pv-h">${zh?'BMC 影響區塊':'BMC blocks affected'}</h3>
    <div class="pv-bmc">${(cur.bmc_links||[]).map(b=>`<a href="#bmc-${esc(b)}">${esc(bmcName(b))}</a>`).join('')}</div>
@@ -2368,7 +2372,8 @@ function pvHTML(cur,st,srcAll,bmcName){
   </div>`;
 }
 /* ---------------- Financial BI ---------------- */
-const FIN_TABS=['overview','revenue','profit','rs','cs','ops','desk','verify'];
+const DESK_ON=false; // 投資人儀表：待 Financial BI 負責組員同意後改 true
+const FIN_TABS=['overview','revenue','profit','rs','cs','ops'].concat(DESK_ON?['desk']:[],['verify']);
 const DISC_TAB={'d-rs-growth':'rs','d-diversify':'rs','d-gm':'profit','d-cs-opex':'cs','d-parent':'cs','d-balance':'profit'};
 const FIN_META={overview:['','KPI 總覽','全部指標一覽','KPI overview','All indicators'],
   revenue:['1','營收與成長','營收成長了多少？','Revenue & growth','How much did revenue grow?'],
@@ -2594,6 +2599,7 @@ function newsPathHTML(){
 }
 function L0tag(t){ try{ return L().tag[t]||t; }catch(e){ return t; } }
 
+function wlK(){ return S.lang==='zh'?'閱讀提醒':'Note'; }
 function viewFinance(){
   const f=S.data.financials||{}; const w=f.w12;
   if(S.finTab==='w12'||S.finTab==='discuss') S.finTab='overview';
@@ -2607,12 +2613,12 @@ function viewFinance(){
   else if(tab==='rs') body=finRS(w);
   else if(tab==='cs') body=finCS(w);
   else if(tab==='ops') body=finOps(f,w);
-  else if(tab==='desk') body=finDesk(w);
+  else if(tab==='desk'&&DESK_ON) body=finDesk(w);
   else body=finVerify(w);
   return `<h1>Financial BI</h1>
   <div style="margin:12px 0 0">${tabs}</div>
   <p class="lede" style="margin-top:14px">${S.lang==='zh'?'每張圖都標示報導主體、期間、單位與來源。事件與財務表現同時出現不代表因果。':'Every chart labels entity, period, unit and source. Events coinciding with performance do not establish causation.'}</p>
-  <div class="warnline" style="margin-bottom:16px">⚠ ${esc(L().scopeWarn)}</div>${body}${legendHTML()}`;
+  <div class="warnline" style="margin-bottom:16px"><b class="wl-k">${wlK()}</b>${esc(L().scopeWarn)}</div>${body}${legendHTML()}`;
 }
 const finBox=(html)=>`<div class="interp-box" style="border-left-color:var(--accent);background:var(--accent-soft)">${html}</div>`;
 
@@ -2743,7 +2749,7 @@ function finProfit(f,w){
     ${R.rows.map(r=>`<tr><td>${esc(tx(r.label))}<div class="src">${esc(tx(r.formula))}</div>${r.note?`<div class="src">${esc(tx(r.note))}</div>`:''}</td>${yrs.map(y=>`<td class="num">${r.v[y]!=null?Number(r.v[y]).toFixed(2)+'%':'<span class="muted">—</span>'}</td>`).join('')}<td>${statusBadge((r.status||{})['2025'])}</td></tr>`).join('')}
     </tbody></table>
     <p class="caption">${esc(tx(R.check))}</p>
-    ${R.mops?`<div class="warnline">⚠ ${esc(tx(R.mops))}</div>`:''}
+    ${R.mops?`<div class="warnline"><b class="wl-k">${wlK()}</b>${esc(tx(R.mops))}</div>`:''}
     ${w12Src(w,['mops_ratio112','mops_ratio113','mops_ratio','fubon_ratio','treelazy','sino_ai','wantgoo_bs'])}</div></details>
     ${R.mops_table?`<details class="card mfold" ${S.mopsOpen?'open':''} ontoggle="S.mopsOpen=this.open"><summary><h3>${zh?'MOPS 財務比率分析：統一超（2912）':'MOPS financial ratios: PCSC (2912)'} · ${esc(tx(R.mops_table.period))}</h3><span class="chev" aria-hidden="true">▾</span></summary><div class="mfold-body">
       <table class="t"><thead><tr><th>${zh?'類別／比率':'Group / ratio'}</th>${R.mops_table.years.map(([r,y])=>`<th class="num">${zh?r+' 年度（'+y+'）':'FY'+y}</th>`).join('')}</tr></thead><tbody>
@@ -2992,7 +2998,7 @@ function finOps(f,w){
   <div class="card" style="margin-top:14px;container-type:inline-size"><h3>${esc(L().segment)}</h3>${opsCards(o.segment)}</div>
   <div class="card" style="margin-top:14px"><h3>${esc(L().competitors)}</h3>
     ${compVS(o.competitors)}
-    <div class="warnline" style="margin-top:12px">${esc(tx(o.competitors.note))}</div>
+    <div class="warnline" style="margin-top:12px"><b class="wl-k">${wlK()}</b>${esc(tx(o.competitors.note))}</div>
     ${sourcesHTML(o.competitors.sources)}</div>
   ${marginCmpHTML(o.margin_cmp)}
   ${o.five_forces?fiveForcesHTML(o.five_forces):''}`;
@@ -3022,7 +3028,7 @@ function fiveForcesHTML(F){
     <div class="ff-map" role="img" aria-label="${esc(fs.map(f=>tx(f.name)+' '+LV[f.level][zh?0:1]).join(zh?'；':'; '))}">${fs.map(tile).join('')}</div>
     <p class="caption">${zh?'■■■ 高　■■□ 中　■□□ 低（小組判斷）':'■■■ high　■■□ medium　■□□ low (group judgment)'}</p>
     ${riv.map(card).join('')}<div class="ff-g">${rest.map(card).join('')}</div>
-    <div class="warnline" style="margin-top:12px">${esc(tx(F.note))}</div></div>`;
+    <div class="warnline" style="margin-top:12px"><b class="wl-k">${wlK()}</b>${esc(tx(F.note))}</div></div>`;
 }
 
 function compVS(C){
@@ -3415,7 +3421,7 @@ function weeklyDetail(w){
   <h1 style="margin-top:14px">${esc(L().weeklyTitle)} · ${esc(w.id)}</h1>
   <div class="row">${statusBadge(st)}<span class="small muted">${esc(L().weekPeriod)}：${esc(w.start)} – ${esc(w.end)} · ${esc(L().generated)}：${esc(w.generated)}</span></div>
   ${w.note?`<div class="banner info">${esc(tx(w.note))}</div>`:''}
-  ${sparse?`<div class="warnline">${esc(L().sparse)}</div>`:''}
+  ${sparse?`<div class="warnline"><b class="wl-k">${wlK()}</b>${esc(L().sparse)}</div>`:''}
   <p class="lede" style="margin-top:12px">${esc(tx(w.summary))}</p>
   <div class="grid g2">
     ${sec(L().keyDev,w.developments,false)}
