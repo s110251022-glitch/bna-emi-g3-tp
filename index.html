@@ -4008,6 +4008,11 @@ document.addEventListener('click',ev=>{
   if(ev.target.closest('.pf-list a')) pfClose();
   if(!ev.target.closest('.set-wrap')){ const p=document.getElementById('set-pop'); if(p&&!p.hidden) setPop(false); }
   { const pf=ev.target.closest&&ev.target.closest('.pf-a[data-dir]'); if(pf&&!pf.classList.contains('off')) S.flipDir=pf.dataset.dir; }
+  { const T=ev.target.closest?ev.target:null; if(T){
+      const li=T.closest('.ch-line li'); if(li&&!li.classList.contains('on')){ const ol=li.parentElement, cur=ol.querySelector('li.on'); const a=[...ol.children]; if(cur) S.flipDir=a.indexOf(li)>a.indexOf(cur)?'next':'prev'; }
+      if(T.closest('.pgnav .pg-n')) S.flipDir='next'; else if(T.closest('.pgnav .pg-p')) S.flipDir='prev';
+      const pt=T.closest('.ptab'); if(pt&&pt.getAttribute('aria-pressed')!=='true'){ const all=[...document.querySelectorAll('.ptab')], cur=all.find(x=>x.getAttribute('aria-pressed')==='true'); if(cur) S.flipDir=all.indexOf(pt)>all.indexOf(cur)?'next':'prev'; }
+  } }
   const a=ev.target.closest('[data-act]'); if(!a) return;
   const act=a.dataset.act;
   if(act==='sc-pre'){ scState()[a.dataset.k]=+a.dataset.v; scPaint(); return; }
