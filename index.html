@@ -6,7 +6,7 @@
 <title>7-ELEVEN Taiwan BNA Agent｜G3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:wght@700&family=Noto+Serif+TC:wght@400;600;700&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:wght@700&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>(function(){try{var t=localStorage.getItem("bna-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <style>
@@ -19,7 +19,7 @@
   --ok:#1f7a3a; --ok-soft:#e5f3e8; --warn:#9a6400; --warn-soft:#fbf0d9; --bad:#b3261e; --bad-soft:#fbe6e4; --muted-soft:#ecebe7;
   --interp:#5b4bc4; --interp-soft:#ece9fb; --hyp:#8a4b0f; --hyp-soft:#f7ebde;
   --radius:12px; --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04);
-  --font: "Latin Times","Times New Roman",Times,"Tinos","Liberation Serif","Noto Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU","MingLiU",serif;
+  --font: "Latin Times","Times New Roman",Times,"Tinos","Liberation Serif","BNA Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU","MingLiU",serif;
 }
 :root[data-theme="dark"]{
     color-scheme: dark;
@@ -1097,9 +1097,11 @@ header.top .seg button[aria-pressed="true"]{background:var(--hdr-ink);color:#fff
 .sm-list a.on{background:var(--hz-tint)}
 .h1-n{color:var(--hz-q)}
 /* 標題字體：與分頁大標同一套襯線（明體） */
+@font-face{font-family:"BNA Serif TC";font-weight:100 549;font-display:swap;src:url("fonts/bna-serif-tc-400.woff") format("woff");unicode-range:U+2010-2027,U+2E80-9FFF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF}
+@font-face{font-family:"BNA Serif TC";font-weight:550 900;font-display:swap;src:url("fonts/bna-serif-tc-700.woff") format("woff");unicode-range:U+2010-2027,U+2E80-9FFF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF}
 @font-face{font-family:"Latin Times";src:local("Times New Roman"),local("TimesNewRomanPSMT"),local("Times"),local("Times-Roman"),local("Liberation Serif"),local("Tinos");unicode-range:U+0000-024F,U+2000-206F,U+20A0-20CF,U+2100-214F,U+2190-21FF,U+2212}
 @font-face{font-family:"Latin Times";font-weight:700;src:local("Times New Roman Bold"),local("TimesNewRomanPS-BoldMT"),local("Times-Bold"),local("Liberation Serif Bold"),local("Tinos Bold");unicode-range:U+0000-024F,U+2000-206F,U+20A0-20CF,U+2100-214F,U+2190-21FF,U+2212}
-:root{--f-head:"Latin Times","Times New Roman",Times,"Tinos","Liberation Serif","Noto Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU","MingLiU",serif}
+:root{--f-head:"Latin Times","Times New Roman",Times,"Tinos","Liberation Serif","BNA Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU","MingLiU",serif}
 main h1,main h2,main h3,main h4,main .rq-q,main .ed-h{font-family:var(--f-head)}
 h1.h1-num{font-family:var(--f-head);font-size:clamp(28px,3vw,36px);font-weight:700;letter-spacing:0;line-height:1.25;margin-top:28px;margin-bottom:12px;scroll-margin-top:90px}
 h1.h1-num .h1-n{font-family:var(--f-head);font-weight:400;font-size:.8em}
