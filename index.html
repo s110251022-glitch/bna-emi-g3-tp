@@ -1527,6 +1527,17 @@ html.proj body{-webkit-text-stroke:.25px currentColor;text-rendering:optimizeLeg
 html.proj h1,html.proj h2,html.proj h3,html.proj b,html.proj strong{-webkit-text-stroke:0}
 html.proj .caption,html.proj .small,html.proj small,html.proj .muted{font-size:max(13.5px,1em)}
 html.proj .hero2-h.en br{display:none}
+
+/* ==== 取消左側粗線標示，改用報紙「欄頭線」：上方粗線＋細分隔 (2026-12-09) ==== */
+.bmc-role{border-left:0!important;border-radius:0!important;background:transparent!important;border-top:2px solid var(--ink)!important;border-bottom:1px solid var(--line)!important;padding:10px 2px!important}
+.interp-box,.ov-hl,.gl-note,.team-note,.cc,.rh-i,.rel-t{border-left:0!important;border-radius:0!important;border-top:2px solid var(--ink)!important}
+.interp-box,.ov-hl{background:var(--fold-bg)!important}
+.kp-r{border-left:0!important;padding-left:0!important;border-radius:0!important;background:transparent!important}
+.kp-r+.kp-r{border-top:1px dotted var(--line-2)!important}
+.nb-card,.anx-card,.sm-card.now,.ff-c.hi,.ff-t.hi,.af-l{border-left-width:1px!important;box-shadow:inset 0 3px 0 var(--ink)!important}
+.af-l.hu{box-shadow:inset 0 3px 0 var(--ink-3)!important}
+.sm-card.now,.ff-c.hi,.ff-t.hi{box-shadow:inset 0 3px 0 var(--news-red)!important}
+.nb-sec>.lab{border-left:0!important;padding-left:0!important}
 </style>
 </head>
 <body>
