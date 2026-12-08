@@ -1570,6 +1570,7 @@ html main .tm-av{border-radius:0!important;background:transparent!important;bord
 /* ---- 翻版器：方向性翻頁感 ---- */
 @keyframes flipInNext{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:none}}
 @keyframes flipInPrev{from{opacity:0;transform:translateX(-32px)}to{opacity:1;transform:none}}
+main.flip-in-next,main.flip-in-prev{will-change:transform,opacity}
 main.flip-in-next{animation:flipInNext .26s cubic-bezier(.2,.7,.2,1) both}
 main.flip-in-prev{animation:flipInPrev .26s cubic-bezier(.2,.7,.2,1) both}
 @media (prefers-reduced-motion:reduce){main.flip-in-next,main.flip-in-prev{animation:none}}
@@ -1973,9 +1974,10 @@ window.addEventListener('hashchange', ()=>{
     if(nr===base){ S.overlayBase=null; document.getElementById('modal').innerHTML=''; navPushOrPop(nr); return; }
     if(nr.startsWith('event-')){ navPushOrPop(nr); openEvent(nr.slice(6)); if(S.rvFocus) rvFocusNow(); return; }
     S.overlayBase=null; }
-  const back=navPushOrPop(nr);
+  const back=navPushOrPop(nr); const lateral=!!S.flipDir;
+  if(lateral) window.scrollTo({top:0,left:0,behavior:'instant'});
   S.openRelated=null; render();
-  window.scrollTo(0, back&&S.scrollMem[nr]!=null?S.scrollMem[nr]:0);
+  window.scrollTo({top:(!lateral&&back&&S.scrollMem[nr]!=null)?S.scrollMem[nr]:0,left:0,behavior:'instant'});
 });
 function closeEventDrawer(){ document.getElementById('modal').innerHTML='';
   if(S.overlayBase){ location.hash='#'+S.overlayBase; return; }
