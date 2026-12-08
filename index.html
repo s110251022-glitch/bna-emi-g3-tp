@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:wght@700&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script>(function(){try{var t=localStorage.getItem("bna-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem("bna-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("bna-proj")==="on")document.documentElement.classList.add("proj");}catch(e){}})();</script>
 <style>
 :root{
   color-scheme: light;
@@ -1518,6 +1518,15 @@ header.top .menu-btn,header.top .home-btn{border-color:transparent!important}
 
 .rq{margin-top:26px!important}
 @media (max-width:640px){.rq{margin-top:18px!important}}
+
+/* ---- 投影模式：字放大、灰字加深、細筆畫加粗 ---- */
+html.proj{--ink-2:#262626;--ink-3:#454545;--line:#cfcbc2;--line-2:#9c978c;--fold-sub:#3a3a3a}
+html.proj[data-theme="dark"]{--ink-2:#e2e2e2;--ink-3:#c4c4c4;--line:#4a4d52;--line-2:#6a6d72}
+@media (min-width:761px){html.proj body{zoom:1.15}}
+html.proj body{-webkit-text-stroke:.25px currentColor;text-rendering:optimizeLegibility}
+html.proj h1,html.proj h2,html.proj h3,html.proj b,html.proj strong{-webkit-text-stroke:0}
+html.proj .caption,html.proj .small,html.proj small,html.proj .muted{font-size:max(13.5px,1em)}
+html.proj .hero2-h.en br{display:none}
 </style>
 </head>
 <body>
@@ -1536,6 +1545,7 @@ header.top .menu-btn,header.top .home-btn{border-color:transparent!important}
           </div></div>
           <div class="set-row"><span class="set-k" id="set-k-tts"></span><button class="btn small theme-btn" data-act="tts-open" id="tts-btn" type="button"></button></div>
           <div class="set-row"><span class="set-k" id="set-k-theme"></span><button class="btn small theme-btn" data-act="theme" id="theme-btn" type="button"></button></div>
+          <div class="set-row"><span class="set-k" id="set-k-proj"></span><button class="btn small theme-btn" data-act="proj" id="proj-btn" type="button"></button></div>
         </div>
       </div>
       <button class="btn small" data-act="review-mode" id="review-btn" hidden></button>
@@ -1939,7 +1949,7 @@ function heroHTML(){
     <div class="hero2-top">
       <div class="hero2-copy">
         <div class="hero2-eye">${zh?'7-ELEVEN TAIWAN 是什麼樣的生意？':'WHAT KIND OF BUSINESS IS 7-ELEVEN TAIWAN?'}</div>
-        <h1 class="hero2-h ${zh?'':'en'}">${zh?'不只是便利商店，<br>而是把<em>門市、會員、生活服務</em><br>串在一起。':'More than a convenience store.<br>It <em>ties stores, members and<br>daily services</em> together.'}</h1>
+        <h1 class="hero2-h ${zh?'':'en'}">${zh?'不只是便利商店，<br>而是把<em>門市、會員、生活服務</em><br>串在一起。':'More than a convenience store.<br> It <em>ties stores, members and<br> daily services</em> together.'}</h1>
         <div class="hero2-scale">${zh?`全台 <b>7,359</b> 家門市（2026/9 底）· uniopen 會員 <b>2,000 萬+</b>`:`<b>7,359</b> stores in Taiwan (end-Sep 2026) · <b>20m+</b> uniopen members`}</div>
         <div class="hero2-meta">${zh?'統一超商（2912）經營 · 資料截至 2026 年 12 月':'Operated by President Chain Store (2912) · data as of Dec 2026'}</div>
       </div>
@@ -3580,7 +3590,8 @@ function pgNavHTML(){
 }
 function paintSetBtn(){ syncRule(); const b=document.getElementById('set-btn'); if(!b) return; const zh=S.lang==='zh'; const open=!document.getElementById('set-pop').hidden;
   b.innerHTML=`<span class="ti" aria-hidden="true">⚙</span><span class="tl-txt">${zh?'設定':'Settings'}</span>`; b.setAttribute('aria-expanded',open); b.setAttribute('aria-label',zh?'語言、語音導覽與外觀設定':'Language, audio guide and appearance'); b.title=b.getAttribute('aria-label');
-  const k={lang:zh?'語言':'Language',tts:zh?'語音導覽':'Audio guide',theme:zh?'外觀':'Appearance'}; for(const x in k){ const e=document.getElementById('set-k-'+x); if(e) e.textContent=k[x]; } }
+  const k={lang:zh?'語言':'Language',tts:zh?'語音導覽':'Audio guide',theme:zh?'外觀':'Appearance',proj:zh?'投影模式':'Projector mode'};
+  { const pb=document.getElementById('proj-btn'); if(pb){ const on=document.documentElement.classList.contains('proj'); pb.innerHTML=`<span class="ti" aria-hidden="true">${on?'✓':'▭'}</span><span class="tl-txt">${on?(zh?'已開啟':'On'):(zh?'放大加深':'Larger, darker')}</span>`; pb.setAttribute('aria-pressed',on); pb.setAttribute('aria-label',zh?(on?'關閉投影模式':'開啟投影模式：字放大、灰字加深'):(on?'Turn off projector mode':'Turn on projector mode: larger, darker text')); pb.title=pb.getAttribute('aria-label'); } } for(const x in k){ const e=document.getElementById('set-k-'+x); if(e) e.textContent=k[x]; } }
 function setPop(on){ const p=document.getElementById('set-pop'); if(!p) return; p.hidden=!on; paintSetBtn(); if(on){ const f=p.querySelector('button[aria-pressed="false"],button'); f&&f.focus(); } }
 function paintTtsBtn(){
   const b=document.getElementById('tts-btn'); if(!b) return; const zh=S.lang==='zh';
@@ -3881,6 +3892,7 @@ document.addEventListener('click',ev=>{
   if(act==='sc-reset'){ S.sc={emp:0,fr:0,gm:0}; scPaint(); return; }
   if(act==='path-tag'){ ev.preventDefault(); S.news.tag=a.dataset.v; S.news.all=true; S.news.cat='all'; location.hash='#news-log'; return; }
   if(act==='pf-toggle'){ const el=document.getElementById('pflip'); el.dataset.open=el.dataset.open==='1'?'':'1'; paintFlip(); if(el.dataset.open==='1'){ const c=el.querySelector('.pf-list a.on'); c&&c.focus(); } return; }
+  if(act==='proj'){ const on=!document.documentElement.classList.contains('proj'); document.documentElement.classList.toggle('proj',on); lsSet('bna-proj',on?'on':'off'); const y=window.scrollY; render(); window.scrollTo(0,y); setTimeout(()=>{ try{syncHdr();}catch(e){} },0); return; }
   if(act==='set-toggle'){ setPop(document.getElementById('set-pop').hidden); return; }
   if(act==='tts-open'){ const p=document.getElementById('set-pop'); if(p&&!p.hidden){ p.hidden=true; paintSetBtn(); } }
   if(act==='goback'){ const prev=S.nav.length>=2?S.nav[S.nav.length-2]:null; location.hash='#'+(prev||'home'); return; }
