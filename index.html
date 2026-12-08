@@ -1538,6 +1538,24 @@ html.proj .hero2-h.en br{display:none}
 .af-l.hu{box-shadow:inset 0 3px 0 var(--ink-3)!important}
 .sm-card.now,.ff-c.hi,.ff-t.hi{box-shadow:inset 0 3px 0 var(--news-red)!important}
 .nb-sec>.lab{border-left:0!important;padding-left:0!important}
+
+/* ==== 首頁：數據列＋報紙三欄（2026-12-09） ==== */
+.ks-strip{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);margin-top:8px}
+.ks-strip .hk{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:14px 20px 12px!important;border-left:1px solid var(--line-2)!important}
+.ks-strip .hk:first-child{border-left:0!important;padding-left:2px!important}
+.ks-strip .hk-l{font-size:12.5px;letter-spacing:.06em;color:var(--ink-2)}
+.ks-strip .hk-v{margin:4px 0 2px}
+.ki-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink);margin-top:6px}
+.ki-col{display:flex;flex-direction:column;gap:6px;padding:14px 22px 18px;border-left:1px solid var(--line-2);color:var(--ink)!important;text-decoration:none!important}
+.ki-col:first-child{border-left:0;padding-left:2px}.ki-col:last-child{padding-right:2px}
+.ki-col h3{margin:2px 0 4px;font-size:19px;line-height:1.4}
+.ki-col:hover h3{text-decoration:underline;text-underline-offset:4px}
+.ki-col .small{color:var(--ink-2)!important;font-size:14px;line-height:1.7}
+.ki-col .ki-r{background:transparent!important;border:0!important;padding:0!important;color:var(--news-red)!important;font-weight:700;font-size:12.5px;letter-spacing:.06em}
+.ki-col .row{margin-bottom:0!important}
+.ki-col .meta{font-size:12.5px!important;color:var(--ink-3)!important}
+@media (max-width:760px){.ks-strip{grid-template-columns:1fr!important}.ks-strip .hk{border-left:0!important;border-top:1px solid var(--line)!important;padding:12px 2px!important}.ks-strip .hk:first-child{border-top:0!important}
+ .ki-cols{grid-template-columns:1fr}.ki-col{border-left:0;border-top:1px solid var(--line-2);padding:14px 2px}.ki-col:first-child{border-top:0}}
 </style>
 </head>
 <body>
@@ -1985,7 +2003,7 @@ function heroHTML(){
     ${conclusionHTML()}
     <div class="hero2-kpis">
       <div class="hero2-legend">${kindBadge('fact')}<span>${zh?'有來源':'sourced'}</span>${kindBadge('interp')}<span>${zh?'審核後才算結論':'conclusion only after review'}</span></div>
-      <div class="hero2-grid">${k.map(x=>`<div class="hk card"><div class="hk-l">${x.n} · ${esc(x.lab)}</div><div class="hk-v">${x.v}<small>${esc(x.u)}</small></div><div class="hk-d">${esc(x.d)}</div><div class="hk-f">${x.f}</div></div>`).join('')}</div>
+      <div class="hero2-grid ks-strip">${k.map(x=>`<div class="hk"><div class="hk-l">${x.n} · ${esc(x.lab)}</div><div class="hk-v">${x.v}<small>${esc(x.u)}</small></div><div class="hk-d">${esc(x.d)}</div><div class="hk-f">${x.f}</div></div>`).join('')}</div>
     </div>
   </section>`;
 }
@@ -2051,8 +2069,8 @@ function viewHome(){
   ${heroHTML()}
 
   <h2>${esc(L().keyInsights)}</h2>
-  <div class="grid g3">${ins.map(i=>{const st=effStatus('insight',i.id,i.status); return `
-    <a class="card click" href="#insight-${esc(i.id)}" style="text-decoration:none;color:inherit">
+  <div class="ki-cols">${ins.map(i=>{const st=effStatus('insight',i.id,i.status); return `
+    <a class="ki-col" href="#insight-${esc(i.id)}">
       <div class="row space" style="margin-bottom:6px">${i.reason?`<span class="ki-r">${S.lang==='zh'?`支撐結論 ${'①②③④⑤'[i.reason-1]||i.reason}`:`Supports point ${i.reason}`}</span>`:statusBadge(st)}<span class="meta">${esc(L().updated)} ${esc(i.updated)}</span></div>
       <h3>${esc(tx(i.title))}</h3>
       <div class="small" style="color:var(--ink-2)">${esc(tx(i.summary))}</div>
