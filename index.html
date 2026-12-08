@@ -1566,6 +1566,13 @@ html main .tm-av{border-radius:0!important;background:transparent!important;bord
 
 /* 並排的報紙欄之間加淺色直線 */
 @media (min-width:761px){html main .grid.g2:has(>div.card:not(.click)),html main .grid.g3:has(>div.card:not(.click)){column-gap:0!important}html main .grid.g2>div.card:not(.click),html main .grid.g3>div.card:not(.click){padding-right:20px!important}html main .grid.g2>div.card:not(.click)+div.card:not(.click),html main .grid.g3>div.card:not(.click)+div.card:not(.click){position:relative;padding-left:20px!important}html main .grid.g2>div.card:not(.click)+div.card:not(.click)::before,html main .grid.g3>div.card:not(.click)+div.card:not(.click)::before{content:"";position:absolute;left:0;top:16px;bottom:0;width:1px;background:var(--line-2)}}
+
+/* ---- 翻版器：方向性翻頁感 ---- */
+@keyframes flipInNext{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:none}}
+@keyframes flipInPrev{from{opacity:0;transform:translateX(-32px)}to{opacity:1;transform:none}}
+main.flip-in-next{animation:flipInNext .26s cubic-bezier(.2,.7,.2,1) both}
+main.flip-in-prev{animation:flipInPrev .26s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion:reduce){main.flip-in-next,main.flip-in-prev{animation:none}}
 </style>
 </head>
 <body>
@@ -1960,6 +1967,7 @@ function render(){if(window.Chart&&!Chart.__tf){try{Chart.defaults.font.family=g
   else if(r==='glossary'||r.startsWith('glossary-')) html=viewGlossary(r.startsWith('glossary-')?r.slice(9):null);
   else html=`<div class="empty">${esc(L().notFound)}</div>`;
   main.innerHTML = html;
+  if(S.flipDir){ const d=S.flipDir; S.flipDir=null; main.classList.remove('flip-in-next','flip-in-prev'); void main.offsetWidth; main.classList.add('flip-in-'+d); setTimeout(()=>main.classList.remove('flip-in-'+d),400); }
   if(!/^(review|event-)/.test(r)) main.insertAdjacentHTML('beforeend',pgNavHTML());
   if(r==='news'||r.startsWith('news-')||r.startsWith('event-')) { renderNewsList(); drawNewsCharts(); }
   if(evId) openEvent(evId);
@@ -3613,9 +3621,9 @@ function pgLab(x){ const zh=S.lang==='zh'; return x.n==='✓'?x.t:(zh?`第 ${x.n
 function paintFlip(){
   const el=document.getElementById('pflip'); if(!el) return; const zh=S.lang==='zh'; const its=pgItems(); const i=its.findIndex(x=>x.on); const cur=its[i]||its[0];
   const prev=i>0?its[i-1]:null, next=i>=0&&i<its.length-1?its[i+1]:null; const open=el.dataset.open==='1';
-  el.innerHTML=`<a class="pf-a${prev?'':' off'}" href="${prev?prev.href:'#'}" ${prev?'':'tabindex="-1" aria-hidden="true"'} aria-label="${prev?esc((zh?'上一版：':'Previous: ')+pgLab(prev)):''}" title="${prev?esc(pgLab(prev)):''}">‹</a>
+  el.innerHTML=`<a class="pf-a${prev?'':' off'}" data-dir="prev" href="${prev?prev.href:'#'}" ${prev?'':'tabindex="-1" aria-hidden="true"'} aria-label="${prev?esc((zh?'上一版：':'Previous: ')+pgLab(prev)):''}" title="${prev?esc(pgLab(prev)):''}">‹</a>
     <span class="pf-cur" aria-current="page">${esc(pgLab(cur))}</span>
-    <a class="pf-a${next?'':' off'}" href="${next?next.href:'#'}" ${next?'':'tabindex="-1" aria-hidden="true"'} aria-label="${next?esc((zh?'下一版：':'Next: ')+pgLab(next)):''}" title="${next?esc(pgLab(next)):''}">›</a>
+    <a class="pf-a${next?'':' off'}" data-dir="next" href="${next?next.href:'#'}" ${next?'':'tabindex="-1" aria-hidden="true"'} aria-label="${next?esc((zh?'下一版：':'Next: ')+pgLab(next)):''}" title="${next?esc(pgLab(next)):''}">›</a>
 `;
   el.hidden=false;
 }
@@ -3925,6 +3933,7 @@ document.addEventListener('click',ev=>{
   if(!ev.target.closest('.pf-cur')&&!ev.target.closest('.pf-list')) pfClose();
   if(ev.target.closest('.pf-list a')) pfClose();
   if(!ev.target.closest('.set-wrap')){ const p=document.getElementById('set-pop'); if(p&&!p.hidden) setPop(false); }
+  { const pf=ev.target.closest&&ev.target.closest('.pf-a[data-dir]'); if(pf&&!pf.classList.contains('off')) S.flipDir=pf.dataset.dir; }
   const a=ev.target.closest('[data-act]'); if(!a) return;
   const act=a.dataset.act;
   if(act==='sc-pre'){ scState()[a.dataset.k]=+a.dataset.v; scPaint(); return; }
