@@ -1685,6 +1685,35 @@ html main details.card.nb-card>summary:hover h3{text-decoration:underline;text-u
 .nb-trend b{border-radius:0!important}
 .nb-sec>.lab{border-left:0!important;padding-left:0!important;border-bottom:1px solid var(--line-2);padding-bottom:6px}
 html main .btn.small{border-radius:2px!important}
+
+/* ---- 歷史週報：週次刻度線 ---- */
+.wk-line{margin:10px 0 0;padding:16px 0 4px;border-top:2px solid var(--ink);overflow-x:auto;scrollbar-width:none}
+.wk-line::-webkit-scrollbar{display:none}
+.wk-line .ch-line{grid-template-columns:repeat(var(--n),minmax(96px,1fr))}
+.wk-line .ch-line li::before{top:7px}
+.wk-line .ch-dot{width:16px;height:16px;border-width:1.5px}
+.wk-line .ch-line li.on .ch-dot{background:var(--news-red);border-color:var(--news-red);transform:scale(1.35)}
+.wk-line .ch-t{font-size:14px;margin-top:4px}.wk-line .ch-t em{font-style:normal;font-size:11.5px;color:var(--news-red);margin-left:5px}
+.wk-line .ch-line li.done::before,.wk-line .ch-line li.on::before{background:var(--line-2)}
+.wk-pv{border-top:1px solid var(--line-2);margin-top:6px;padding:12px 2px 4px}
+.wk-pv-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.wk-pv-h b{font-size:16px}.wk-pv-h span{font-size:13px;color:var(--ink-3)}
+.wk-pv p{margin:6px 0 8px;font-size:15px;line-height:1.75;color:var(--ink-2)}
+.wk-pv-go{font-size:14px;font-weight:700}
+
+.wk-ah{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px}
+.wk-ah h2{margin:0!important}
+.wk-q input{border:0;border-bottom:1px solid var(--ink-3);background:transparent;color:var(--ink);font:inherit;font-size:14px;padding:6px 2px;width:300px;max-width:100%}
+.wk-q input:focus{outline:none;border-bottom:2px solid var(--ink)}
+.wk-row{display:flex;align-items:stretch;border-top:2px solid var(--ink);margin-top:10px}
+.wk-row .wk-line{flex:1;min-width:0;border-top:0;margin:0}
+.wk-tot{flex:none;padding:14px 4px 0 18px;margin-left:8px;border-left:1px solid var(--line-2);font-size:12.5px;color:var(--ink-3);line-height:1.6;text-align:right;white-space:nowrap}
+.wk-tot b{font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+.wk-line li.wk-dim{opacity:.3}
+.wk-line li.wk-hit .ch-dot{border-color:var(--news-red);border-width:2px}
+.wk-qs{margin:8px 2px 0;font-size:13px;color:var(--ink-2)}
+@media (max-width:640px){.wk-q,.wk-q input{width:100%}.wk-tot{padding:10px 2px 0 10px;font-size:11.5px}.wk-tot b{font-size:15px}}
+
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style>
 </head>
 <body>
@@ -2081,6 +2110,7 @@ function render(){if(window.Chart&&!Chart.__tf){try{Chart.defaults.font.family=g
   else html=`<div class="empty">${esc(L().notFound)}</div>`;
   main.innerHTML = html;
   { const c=main.querySelector('.chap .ch-line li.on'); if(c&&window.innerWidth<=760){ const nav=c.closest('.chap'); nav.scrollLeft=Math.max(0,c.offsetLeft-nav.clientWidth/2+c.offsetWidth/2); } }
+  { const c=main.querySelector('.wk-line .ch-line li.on'); if(c){ const nav=c.closest('.wk-line'); nav.scrollLeft=Math.max(0,c.offsetLeft-nav.clientWidth/2+c.offsetWidth/2); } }
   if(S.flipDir){ const d=S.flipDir; S.flipDir=null; main.classList.remove('flip-in-next','flip-in-prev'); void main.offsetWidth; main.classList.add('flip-in-'+d); setTimeout(()=>main.classList.remove('flip-in-'+d),400); }
   if(!/^(review|event-)/.test(r)) main.insertAdjacentHTML('beforeend',pgNavHTML());
   if(r==='news'||r.startsWith('news-')||r.startsWith('event-')) { renderNewsList(); drawNewsCharts(); }
@@ -2568,6 +2598,7 @@ function scPaint(){
   if(c.dEmp) parts.push(zh?`員工福利多 ${c.dEmp.toFixed(2)} 億`:`benefits +${c.dEmp.toFixed(2)}`); if(c.dFr) parts.push(zh?`加盟獎金多 ${c.dFr.toFixed(2)} 億`:`franchisee pay +${c.dFr.toFixed(2)}`); if(c.dGm) parts.push(zh?`毛利${c.dGm>0?'多':'少'} ${Math.abs(c.dGm).toFixed(2)} 億`:`gross profit ${c.dGm>0?'+':'−'}${Math.abs(c.dGm).toFixed(2)}`);
   document.getElementById('sc-sent').textContent=!parts.length?(zh?'拉動左邊的拉桿看看。':'Move a slider to start.'):(zh?`${parts.join('、')}，營業利益${d<0?'減少':'增加'} ${Math.abs(d).toFixed(2)} 億元。`:`${parts.join(', ')} (NT$100m): operating income ${d<0?'falls':'rises'} by ${Math.abs(d).toFixed(2)}.`);
 }
+document.addEventListener('input',ev=>{ if(ev.target&&ev.target.id==='wk-q'){ S.wkQ=ev.target.value; const pos=ev.target.selectionStart; const y=window.scrollY; render(); window.scrollTo({top:y,behavior:'instant'}); const n=document.getElementById('wk-q'); if(n){ n.focus(); try{n.setSelectionRange(pos,pos);}catch(e){} } return; } });
 document.addEventListener('input',ev=>{ const i=ev.target.closest&&ev.target.closest('.sc-in'); if(!i) return; scState()[i.dataset.k]=+i.value; scPaint(); });
 /* ---- 追蹤指標：走勢＋門檻線（取代燈號） ---- */
 function wsSeries(){
@@ -3503,8 +3534,24 @@ function viewWeekly(sel){
   <p class="lede">${S.lang==='zh'?'每週一由 Agent 彙整上週已篩選、去重的事件；週報說明「這週變了什麼」，較長期的連結放在 Key Insights，事件全紀錄在 News DA。':'Every Monday the Agent compiles the prior week\'s screened, de-duplicated events. Weekly reports explain what changed this week; durable connections live in Key Insights and the full record in News DA.'}</p>
   ${cur?`<div class="card"><div class="row space"><div class="row"><b>${esc(L().currentWeek)} · ${esc(cur.start)} – ${esc(cur.end)}</b>${statusBadge(effStatus('weekly',cur.id,cur.status))}</div><a class="btn small primary" href="#weekly-${esc(cur.id)}">${esc(L().openReport)}</a></div><p style="margin:10px 0 0">${esc(tx(cur.summary))}</p>
    ${sourcesHTML(dedupeSources((cur.developments||[]).flatMap(i=>i.refs||[]).flatMap(id=>evById(id)?.sources||[])))}</div>`:''}
-  <h2>${esc(L().archive)}</h2>
-  <div class="grid g3">${wk.map(w=>`<a class="card click" href="#weekly-${esc(w.id)}" style="text-decoration:none;color:inherit"><div class="row space"><b>${esc(w.id)}</b>${statusBadge(effStatus('weekly',w.id,w.status))}</div><div class="meta">${esc(w.start)} – ${esc(w.end)}</div><div class="small" style="margin-top:6px;color:var(--ink-2)">${esc(tx(w.summary))}</div></a>`).join('')}</div>`;
+  ${weeklyArchiveHTML(wk)}`;
+}
+function wkNewsN(w){ return new Set((w.developments||[]).flatMap(d=>d.refs||[])).size; }
+function wkMatch(w,q){ if(!q) return true; q=q.trim().toLowerCase(); const wn=String(+w.id.split('-W')[1]);
+  const hay=[w.id,w.start,w.end,'第'+wn+'週','第 '+wn+' 週','w'+wn,'week '+wn,tx(w.summary),...(w.developments||[]).map(d=>tx(d.title)+' '+tx(d.text||d.body||''))].join(' ').toLowerCase();
+  return /^\d{1,2}$/.test(q)?wn===String(+q):hay.includes(q); }
+function weeklyArchiveHTML(wk){
+  if(!wk.length) return ''; const zh=S.lang==='zh'; const md=d=>d.slice(5).replace('-','/');
+  const q=S.wkQ||''; const hits=wk.filter(w=>wkMatch(w,q));
+  const asc=[...wk].reverse();
+  let sel=(S.wkSel&&wk.some(w=>w.id===S.wkSel))?S.wkSel:wk[0].id; if(q&&hits.length&&!hits.some(h=>h.id===sel)) sel=hits[0].id;
+  const w=wk.find(x=>x.id===sel); const wn=x=>+x.id.split('-W')[1];
+  const totN=new Set(wk.flatMap(x=>(x.developments||[]).flatMap(d=>d.refs||[]))).size;
+  return `<div class="wk-ah"><h2>${esc(L().archive)}</h2><label class="wk-q"><span class="sr-only">${zh?'搜尋週報':'Search reports'}</span><input type="search" id="wk-q" placeholder="${zh?'搜尋週次或關鍵字，例如 47、LOPIA':'Search week or keyword, e.g. 47, LOPIA'}" value="${esc(q)}" autocomplete="off"></label></div>
+  <div class="wk-row"><nav class="wk-line" aria-label="${zh?'週次':'Weeks'}"><ol class="ch-line" style="--n:${asc.length}">${asc.map(x=>{ const m=wkMatch(x,q); return `<li class="${x.id===sel?'on':''}${q&&!m?' wk-dim':''}${q&&m?' wk-hit':''}"><a href="#weekly-${esc(x.id)}" data-act="wk-sel" data-v="${esc(x.id)}" aria-pressed="${x.id===sel}"><span class="ch-dot"></span><span class="ch-t">${zh?`第 ${wn(x)} 週`:`Week ${wn(x)}`}${x.id===wk[0].id?`<em>${zh?'本週':'Latest'}</em>`:''}</span><span class="ch-s">${esc(md(x.start))}–${esc(md(x.end))}</span></a></li>`; }).join('')}</ol></nav>
+  <div class="wk-tot"><b>${wk.length}</b> ${zh?'期週報':'reports'}<br><b>${totN}</b> ${zh?'則新聞':'news events'}</div></div>
+  ${q?`<p class="wk-qs">${hits.length?(zh?`符合「${esc(q)}」：${hits.length} 週`:`${hits.length} week(s) match “${esc(q)}”`):(zh?`找不到符合「${esc(q)}」的週報`:`No report matches “${esc(q)}”`)}</p>`:''}
+  <div class="wk-pv" aria-live="polite"><div class="wk-pv-h"><b>${zh?`第 ${wn(w)} 週`:`Week ${wn(w)}`}</b><span>${esc(w.start)} – ${esc(w.end)} · ${zh?`收錄 ${wkNewsN(w)} 則新聞`:`${wkNewsN(w)} news events`}</span>${statusBadge(effStatus('weekly',w.id,w.status))}</div><p>${esc(tx(w.summary).replace(/^(本週重點|This week)[：:]\s*/,''))}</p><a class="wk-pv-go" href="#weekly-${esc(w.id)}">${zh?'讀全文':'Read the report'} →</a></div>`;
 }
 function weeklyDetail(w){
   const st=effStatus('weekly',w.id,w.status);
@@ -4079,7 +4126,7 @@ document.addEventListener('click',ev=>{
   if(!ev.target.closest('.set-wrap')){ const p=document.getElementById('set-pop'); if(p&&!p.hidden) setPop(false); }
   { const pf=ev.target.closest&&ev.target.closest('.pf-a[data-dir]'); if(pf&&!pf.classList.contains('off')) S.flipDir=pf.dataset.dir; }
   { const T=ev.target.closest?ev.target:null; if(T){
-      const li=T.closest('.ch-line li'); if(li&&!li.classList.contains('on')){ const ol=li.parentElement, cur=ol.querySelector('li.on'); const a=[...ol.children]; if(cur) S.flipDir=a.indexOf(li)>a.indexOf(cur)?'next':'prev'; }
+      const li=T.closest('.ch-line li'); if(li&&!li.closest('.wk-line')&&!li.classList.contains('on')){ const ol=li.parentElement, cur=ol.querySelector('li.on'); const a=[...ol.children]; if(cur) S.flipDir=a.indexOf(li)>a.indexOf(cur)?'next':'prev'; }
       if(T.closest('.pgnav .pg-n')) S.flipDir='next'; else if(T.closest('.pgnav .pg-p')) S.flipDir='prev';
       const pt=T.closest('.ptab'); if(pt&&pt.getAttribute('aria-pressed')!=='true'){ const all=[...document.querySelectorAll('.ptab')], cur=all.find(x=>x.getAttribute('aria-pressed')==='true'); if(cur) S.flipDir=all.indexOf(pt)>all.indexOf(cur)?'next':'prev'; }
   } }
@@ -4090,6 +4137,7 @@ document.addEventListener('click',ev=>{
   if(act==='path-tag'){ ev.preventDefault(); S.news.tag=a.dataset.v; S.news.all=true; S.news.cat='all'; location.hash='#news-log'; return; }
   if(act==='pf-toggle'){ const el=document.getElementById('pflip'); el.dataset.open=el.dataset.open==='1'?'':'1'; paintFlip(); if(el.dataset.open==='1'){ const c=el.querySelector('.pf-list a.on'); c&&c.focus(); } return; }
   if(act==='proj'){ const on=!document.documentElement.classList.contains('proj'); document.documentElement.classList.toggle('proj',on); lsSet('bna-proj',on?'on':'off'); const y=window.scrollY; render(); window.scrollTo(0,y); setTimeout(()=>{ try{syncHdr();}catch(e){} },0); return; }
+  if(act==='wk-sel'){ ev.preventDefault(); if(S.wkSel===a.dataset.v||(!S.wkSel&&a.getAttribute('aria-pressed')==='true')){ location.hash='#weekly-'+a.dataset.v; return; } S.wkSel=a.dataset.v; const y=window.scrollY; render(); window.scrollTo({top:y,behavior:'instant'}); return; }
   if(act==='set-toggle'){ setPop(document.getElementById('set-pop').hidden); return; }
   if(act==='tts-open'){ const p=document.getElementById('set-pop'); if(p&&!p.hidden){ p.hidden=true; paintSetBtn(); } }
   if(act==='goback'){ const prev=S.nav.length>=2?S.nav[S.nav.length-2]:null; location.hash='#'+(prev||'home'); return; }
