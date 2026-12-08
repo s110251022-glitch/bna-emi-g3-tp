@@ -1494,6 +1494,27 @@ header.top .menu-btn,header.top .home-btn{border-color:transparent!important}
 .wsr-e{font-size:10.5px;fill:var(--ink-3)}
 .wsc-why{font-size:12px;color:var(--ink-3);line-height:1.6;margin:8px 0 2px}.wsc-why b{color:var(--ink-2);font-weight:700}
 .ws-note{font-size:12px;color:var(--ink-3);margin:12px 0 0;padding-top:8px;border-top:1px solid var(--line)}
+
+
+/* ---- 翻版器 ---- */
+.pflip{display:none;position:relative;align-items:center;gap:2px;margin-left:18px;padding-left:18px;border-left:1px solid var(--line-2)}
+@media (min-width:761px){body:not(.side-on) .pflip:not([hidden]){display:inline-flex}}
+.pf-a{display:inline-grid;place-items:center;width:30px;height:30px;font-size:22px;line-height:1;color:var(--ink)!important;text-decoration:none!important;border-radius:6px}
+.pf-a:hover{background:var(--surface-2)}.pf-a.off{visibility:hidden}
+.pf-cur{all:unset;cursor:pointer;padding:5px 10px;font-size:15px;font-weight:700;color:var(--ink);border-radius:6px;white-space:nowrap}
+.pf-cur:hover,.pf-cur[aria-expanded="true"]{background:var(--surface-2)}.pf-cur span{font-size:11px;color:var(--ink-3)}
+.pf-cur:focus-visible,.pf-a:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.pf-list{position:absolute;left:18px;top:calc(100% + 10px);z-index:60;min-width:240px;margin:0;padding:6px 0;list-style:none;background:var(--surface);border:1px solid var(--line-2);border-top:3px double var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.14)}
+.pf-list[hidden]{display:none}
+.pf-list a{display:flex;gap:12px;align-items:baseline;padding:8px 16px;color:var(--ink)!important;text-decoration:none!important;font-size:15px}
+.pf-list a:hover,.pf-list a:focus{background:var(--surface-2);outline:none}
+.pf-list a.on{color:var(--news-red)!important;font-weight:700}.pf-n{width:14px;text-align:right;color:var(--ink-3);font-size:13px}.pf-list a.on .pf-n{color:var(--news-red)}
+/* ---- 頁尾上一版／下一版 ---- */
+.pgnav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:40px 0 8px;padding-top:12px;border-top:3px double var(--ink)}
+.pgnav a{display:flex;flex-direction:column;gap:2px;padding:10px 4px;color:var(--ink)!important;text-decoration:none!important}
+.pgnav a:hover b{text-decoration:underline}.pgnav small{font-size:12.5px;color:var(--ink-3)}.pgnav b{font-size:16px}
+.pgnav .pg-n{text-align:right;align-items:flex-end}
+@media (max-width:640px){.pgnav b{font-size:14.5px}}
 </style>
 </head>
 <body>
@@ -1502,7 +1523,7 @@ header.top .menu-btn,header.top .home-btn{border-color:transparent!important}
     <div class="top-row">
       <button type="button" class="btn menu-btn" id="menu-btn" data-act="menu-open" aria-controls="side-menu" aria-expanded="false" aria-label="選單"><span aria-hidden="true">☰</span></button>
       <a class="btn home-btn" href="#home" id="home-btn" aria-label="首頁"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg></a>
-      <a class="brand" href="#home" id="brand-home"><b id="brand-title"></b><span id="brand-sub"></span></a><span class="row-break" aria-hidden="true"></span>
+      <a class="brand" href="#home" id="brand-home"><b id="brand-title"></b><span id="brand-sub"></span></a><div class="pflip" id="pflip" hidden></div><span class="row-break" aria-hidden="true"></span>
       <div class="set-wrap">
         <button class="btn small set-btn" data-act="set-toggle" id="set-btn" type="button" aria-expanded="false" aria-controls="set-pop"></button>
         <div class="set-pop" id="set-pop" role="group" hidden>
@@ -1778,7 +1799,7 @@ function paintThemeBtn(){
 try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{ if(!document.documentElement.hasAttribute('data-theme')) render(); }); }catch(e){}
 function renderChrome(){
   document.documentElement.lang = S.lang==='zh'?'zh-Hant':'en';
-  paintThemeBtn(); paintTtsBtn(); paintSetBtn(); paintToTop(); paintMenu(menuItems());
+  paintThemeBtn(); paintTtsBtn(); paintSetBtn(); paintFlip(); paintToTop(); paintMenu(menuItems());
   document.getElementById('brand-title').textContent = L().title;
   document.getElementById('brand-sub').textContent = L().sub;
   document.getElementById('lang-zh').setAttribute('aria-pressed', S.lang==='zh');
@@ -1786,7 +1807,7 @@ function renderChrome(){
   const r = route().name;
   const navKeys=['home','pestel','bmc','finance','news','weekly','glossary'].concat(S.reviewMode?['review']:[]);
   const navRoute = r.startsWith('glossary')?'glossary':r.startsWith('insight')?'home':r.startsWith('weekly')?'weekly':r.startsWith('event')||r.startsWith('news')?'news':r.startsWith('bmc')?'bmc':r.startsWith('pestel')?'pestel':r.startsWith('finance')?'finance':r;
-  document.getElementById('nav').innerHTML = navKeys.map(k=>`<a href="#${k}" class="${navRoute===k?'on':''}">${esc(L().nav[k])}</a>`).join('');
+  { const zh=S.lang==='zh'; document.getElementById('nav').innerHTML = menuItems().map((x,i)=>`<a href="${x.href}" class="${x.on?'on':''}"${x.on?' aria-current="page"':''}><span class="hn-n">${x.n==='⌂'?'0':esc(x.n)}</span>${esc(zh?x.zh:x.en)}</a>`).join(''); document.getElementById('nav').setAttribute('aria-label',zh?'分頁':'Sections'); }
   const rb = document.getElementById('review-btn');
   rb.hidden = !S.db; rb.textContent = S.reviewMode?L().reviewOn:L().reviewOff; rb.setAttribute('aria-pressed', S.reviewMode);
   const m = S.data.meta||{};
@@ -1887,6 +1908,7 @@ function render(){if(window.Chart&&!Chart.__tf){try{Chart.defaults.font.family=g
   else if(r==='glossary'||r.startsWith('glossary-')) html=viewGlossary(r.startsWith('glossary-')?r.slice(9):null);
   else html=`<div class="empty">${esc(L().notFound)}</div>`;
   main.innerHTML = html;
+  if(!/^(review|event-)/.test(r)) main.insertAdjacentHTML('beforeend',pgNavHTML());
   if(r==='news'||r.startsWith('news-')||r.startsWith('event-')) { renderNewsList(); drawNewsCharts(); }
   if(evId) openEvent(evId);
   if(S.rvFocus) rvFocusNow();
@@ -3532,6 +3554,27 @@ function paintToTop(){ const b=document.getElementById('to-top'); if(!b) return;
 window.addEventListener('scroll',()=>{ const b=document.getElementById('to-top'); if(b){ const h=window.scrollY<600; if(b.hidden!==h) b.hidden=h; } },{passive:true});
 function syncRule(){ try{ const b=document.getElementById('brand-home'), h=document.querySelector('header.top'); if(b&&h) h.style.setProperty('--rule-x',Math.round(b.getBoundingClientRect().left-h.getBoundingClientRect().left)+'px'); }catch(e){} }
 window.addEventListener('resize',syncRule);
+
+/* ---- 翻版器（選單收起時）＋頁尾上一版／下一版 ---- */
+function pgItems(){ const zh=S.lang==='zh'; return menuItems().map(x=>({href:x.href,on:x.on,n:x.n==='⌂'?'0':x.n,t:zh?x.zh:x.en})); }
+function pgLab(x){ const zh=S.lang==='zh'; return x.n==='✓'?x.t:(zh?`第 ${x.n} 版 · ${x.t}`:`Page ${x.n} · ${x.t}`); }
+function paintFlip(){
+  const el=document.getElementById('pflip'); if(!el) return; const zh=S.lang==='zh'; const its=pgItems(); const i=its.findIndex(x=>x.on); const cur=its[i]||its[0];
+  const prev=i>0?its[i-1]:null, next=i>=0&&i<its.length-1?its[i+1]:null; const open=el.dataset.open==='1';
+  el.innerHTML=`<a class="pf-a${prev?'':' off'}" href="${prev?prev.href:'#'}" ${prev?'':'tabindex="-1" aria-hidden="true"'} aria-label="${prev?esc((zh?'上一版：':'Previous: ')+pgLab(prev)):''}" title="${prev?esc(pgLab(prev)):''}">‹</a>
+    <button type="button" class="pf-cur" data-act="pf-toggle" aria-expanded="${open}" aria-controls="pf-list">${esc(pgLab(cur))} <span aria-hidden="true">▾</span></button>
+    <a class="pf-a${next?'':' off'}" href="${next?next.href:'#'}" ${next?'':'tabindex="-1" aria-hidden="true"'} aria-label="${next?esc((zh?'下一版：':'Next: ')+pgLab(next)):''}" title="${next?esc(pgLab(next)):''}">›</a>
+    <ol class="pf-list" id="pf-list" ${open?'':'hidden'}>${its.map(x=>`<li><a href="${x.href}" class="${x.on?'on':''}"${x.on?' aria-current="page"':''}><span class="pf-n">${esc(x.n)}</span>${esc(x.t)}</a></li>`).join('')}</ol>`;
+  el.hidden=false;
+}
+function pfClose(){ const el=document.getElementById('pflip'); if(el&&el.dataset.open==='1'){ el.dataset.open=''; paintFlip(); } }
+function pgNavHTML(){
+  const zh=S.lang==='zh'; const its=pgItems().filter(x=>x.n!=='✓'); const i=its.findIndex(x=>x.on); if(i<0) return '';
+  const prev=i>0?its[i-1]:null, next=i<its.length-1?its[i+1]:null;
+  return `<nav class="pgnav" aria-label="${zh?'上一版與下一版':'Previous and next page'}">
+    ${prev?`<a class="pg-p" href="${prev.href}"><small>← ${zh?'上一版':'Previous'}</small><b>${esc(pgLab(prev))}</b></a>`:'<span></span>'}
+    ${next?`<a class="pg-n" href="${next.href}"><small>${zh?'下一版':'Next'} →</small><b>${esc(pgLab(next))}</b></a>`:'<span></span>'}</nav>`;
+}
 function paintSetBtn(){ syncRule(); const b=document.getElementById('set-btn'); if(!b) return; const zh=S.lang==='zh'; const open=!document.getElementById('set-pop').hidden;
   b.innerHTML=`<span class="ti" aria-hidden="true">⚙</span><span class="tl-txt">${zh?'設定':'Settings'}</span>`; b.setAttribute('aria-expanded',open); b.setAttribute('aria-label',zh?'語言、語音導覽與外觀設定':'Language, audio guide and appearance'); b.title=b.getAttribute('aria-label');
   const k={lang:zh?'語言':'Language',tts:zh?'語音導覽':'Audio guide',theme:zh?'外觀':'Appearance'}; for(const x in k){ const e=document.getElementById('set-k-'+x); if(e) e.textContent=k[x]; } }
@@ -3826,12 +3869,15 @@ async function setReview(kind,id,status,note){
 document.addEventListener('click',ev=>{
   if(ev.target.closest('#sm-list a')) menuClose(false);
   if(!ev.target.closest('#gl-pop') && !ev.target.closest('[data-act="gl-pop"]')) glClose();
+  if(!ev.target.closest('.pf-cur')&&!ev.target.closest('.pf-list')) pfClose();
+  if(ev.target.closest('.pf-list a')) pfClose();
   if(!ev.target.closest('.set-wrap')){ const p=document.getElementById('set-pop'); if(p&&!p.hidden) setPop(false); }
   const a=ev.target.closest('[data-act]'); if(!a) return;
   const act=a.dataset.act;
   if(act==='sc-pre'){ scState()[a.dataset.k]=+a.dataset.v; scPaint(); return; }
   if(act==='sc-reset'){ S.sc={emp:0,fr:0,gm:0}; scPaint(); return; }
   if(act==='path-tag'){ ev.preventDefault(); S.news.tag=a.dataset.v; S.news.all=true; S.news.cat='all'; location.hash='#news-log'; return; }
+  if(act==='pf-toggle'){ const el=document.getElementById('pflip'); el.dataset.open=el.dataset.open==='1'?'':'1'; paintFlip(); if(el.dataset.open==='1'){ const c=el.querySelector('.pf-list a.on'); c&&c.focus(); } return; }
   if(act==='set-toggle'){ setPop(document.getElementById('set-pop').hidden); return; }
   if(act==='tts-open'){ const p=document.getElementById('set-pop'); if(p&&!p.hidden){ p.hidden=true; paintSetBtn(); } }
   if(act==='goback'){ const prev=S.nav.length>=2?S.nav[S.nav.length-2]:null; location.hash='#'+(prev||'home'); return; }
@@ -3894,6 +3940,7 @@ document.addEventListener('click',ev=>{
   if(act==='video'){ const m=document.getElementById('video-msg'); if(m) m.hidden=false; return; }
 });
 document.addEventListener('keydown',ev=>{
+  { const el=document.getElementById('pflip'); if(el&&el.dataset.open==='1'&&ev.key==='Escape'){ pfClose(); const b=el.querySelector('.pf-cur'); b&&b.focus(); return; } }
   { const p=document.getElementById('set-pop'); if(p&&!p.hidden&&ev.key==='Escape'){ setPop(false); document.getElementById('set-btn').focus(); return; } }
   const sm=document.getElementById('side-menu');
   if(sm && !sm.hidden){
