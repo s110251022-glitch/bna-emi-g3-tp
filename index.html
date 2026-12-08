@@ -6,7 +6,7 @@
 <title>7-ELEVEN Taiwan BNA Agent｜G3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Inter:wght@400;500;600;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Inter:wght@400;500;600;700&family=Noto+Serif:wght@700&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>(function(){try{var t=localStorage.getItem("bna-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <style>
@@ -1096,7 +1096,10 @@ header.top .seg button[aria-pressed="true"]{background:var(--hdr-ink);color:#fff
 .sn-list a.on .sn-n{color:var(--hz-q)}
 .sm-list a.on{background:var(--hz-tint)}
 .h1-n{color:var(--hz-q)}
-h1.h1-num{font-family:"Noto Serif",Georgia,"Times New Roman","Noto Sans TC","PingFang TC","Microsoft JhengHei",serif;font-size:clamp(28px,3vw,36px);font-weight:700;letter-spacing:0;line-height:1.25;margin-top:28px;margin-bottom:12px;scroll-margin-top:90px}
+/* 標題字體：與分頁大標同一套襯線（明體） */
+:root{--f-head:"Noto Serif",Georgia,"Times New Roman","Noto Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU","MingLiU",serif}
+main h1,main h2,main h3,main h4,main .rq-q,main .ed-h{font-family:var(--f-head)}
+h1.h1-num{font-family:var(--f-head);font-size:clamp(28px,3vw,36px);font-weight:700;letter-spacing:0;line-height:1.25;margin-top:28px;margin-bottom:12px;scroll-margin-top:90px}
 h1.h1-num .h1-n{font-family:"Noto Serif",Georgia,"Times New Roman",serif;font-weight:400;font-size:.8em}
 
 .tab-banner{background:linear-gradient(100deg,var(--hz-tint) 0%,var(--surface) 62%)!important;border-color:color-mix(in srgb,#D7C4BB 55%,var(--line))!important}
