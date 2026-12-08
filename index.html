@@ -3756,12 +3756,28 @@ function paintFlip(){
   el.hidden=false;
 }
 function pfClose(){ const el=document.getElementById('pflip'); if(el&&el.dataset.open==='1'){ el.dataset.open=''; paintFlip(); } }
+function pgSubList(){
+  const r=route().name; const zh=S.lang==='zh';
+  if(r==='finance'||r.startsWith('finance-')){ const cur=FIN_TABS.includes(S.finTab)?S.finTab:'overview';
+    return {cur:'#finance-'+cur, items:FIN_TABS.map(k=>{ const m=FIN_META[k]||['',k,'',k,'']; return {href:'#finance-'+k, lab:(m[0]?m[0]+' ':'')+(zh?m[1]:m[3])}; })}; }
+  if(r==='news'||(r.startsWith('news-')&&!r.startsWith('news-path'))){ const cur=DA_TABS.includes(S.daTab)?S.daTab:'log';
+    return {cur:'#news-'+cur, items:DA_TABS.map(k=>{ const m=daMeta(k); return {href:'#news-'+k, lab:(m.n?m.n+' ':'')+m.t}; })}; }
+  if(r==='pestel'||r.startsWith('pestel-')){ const dims=[...(S.data.pestel||[])].sort((a,b)=>a.order-b.order); if(!dims.length) return null;
+    const sel=r.startsWith('pestel-')?r.slice(7):null; const cur=(dims.find(x=>x.id===sel)||dims.find(x=>x.id==='P')||dims[0]).id;
+    return {cur:'#pestel-'+cur, items:dims.map(p=>({href:'#pestel-'+p.id, lab:(p.id==='EN'?'E':p.id)+' '+tx(p.name).replace(/ .*$/,'')}))}; }
+  return null;
+}
 function pgNavHTML(){
   const zh=S.lang==='zh'; const its=pgItems().filter(x=>x.n!=='✓'); const i=its.findIndex(x=>x.on); if(i<0) return '';
-  const prev=i>0?its[i-1]:null, next=i<its.length-1?its[i+1]:null;
-  return `<nav class="pgnav" aria-label="${zh?'上一版與下一版':'Previous and next page'}">
-    ${prev?`<a class="pg-p" href="${prev.href}"><small>← ${zh?'上一版':'Previous'}</small><b>${esc(pgLab(prev))}</b></a>`:'<span></span>'}
-    ${next?`<a class="pg-n" href="${next.href}"><small>${zh?'下一版':'Next'} →</small><b>${esc(pgLab(next))}</b></a>`:'<span></span>'}</nav>`;
+  const pv=i>0?its[i-1]:null, nv=i<its.length-1?its[i+1]:null;
+  let prev=pv?{href:pv.href,k:zh?'上一版':'Previous page',lab:pgLab(pv)}:null, next=nv?{href:nv.href,k:zh?'下一版':'Next page',lab:pgLab(nv)}:null;
+  const sub=pgSubList();
+  if(sub){ const j=sub.items.findIndex(x=>x.href===sub.cur);
+    if(j>0) prev={href:sub.items[j-1].href,k:zh?'上一節':'Previous section',lab:sub.items[j-1].lab};
+    if(j>=0&&j<sub.items.length-1) next={href:sub.items[j+1].href,k:zh?'下一節':'Next section',lab:sub.items[j+1].lab}; }
+  return `<nav class="pgnav" aria-label="${zh?'上一頁與下一頁':'Previous and next'}">
+    ${prev?`<a class="pg-p" href="${prev.href}"><small>← ${prev.k}</small><b>${esc(prev.lab)}</b></a>`:'<span></span>'}
+    ${next?`<a class="pg-n" href="${next.href}"><small>${next.k} →</small><b>${esc(next.lab)}</b></a>`:'<span></span>'}</nav>`;
 }
 function paintSetBtn(){ syncRule(); const b=document.getElementById('set-btn'); if(!b) return; const zh=S.lang==='zh'; const open=!document.getElementById('set-pop').hidden;
   b.innerHTML=`<span class="ti" aria-hidden="true">⚙</span><span class="tl-txt">${zh?'設定':'Settings'}</span>`; b.setAttribute('aria-expanded',open); b.setAttribute('aria-label',zh?'語言、語音導覽與外觀設定':'Language, audio guide and appearance'); b.title=b.getAttribute('aria-label');
