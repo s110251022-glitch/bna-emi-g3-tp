@@ -1716,6 +1716,31 @@ html main .btn.small{border-radius:2px!important}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 .hero2-scale b{color:var(--news-red)!important}
+
+.wkd h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--ink-3);margin-top:4px;letter-spacing:0}
+.wd-l,.wd-k{list-style:none;margin:6px 0 0;padding:0}
+.wd-l li,.wd-k li{border-top:1px solid var(--line)}
+.wd-l li:first-child,.wd-k li:first-child{border-top:0}
+.wd-d summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:62px 1fr;gap:12px;padding:12px 0;align-items:baseline}
+.wd-d summary::-webkit-details-marker{display:none}
+.wd-d summary time{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink-2);font-size:14px;white-space:nowrap}
+.wd-d summary p{margin:0;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.wd-d[open] summary p{display:block}
+.wd-d summary:hover p{color:var(--news-red)}
+.wd-src{margin:-4px 0 12px 74px;font-size:12.5px;color:var(--ink-3)}
+.wd-k .wd-d summary{grid-template-columns:28px 1fr}
+.wd-n{font-family:var(--serif,inherit);font-weight:700;font-size:20px;color:var(--news-red);line-height:1}
+.wd-lead{display:block;font-size:16px;margin-bottom:4px}
+.wd-k .wd-d summary p{-webkit-line-clamp:2;color:var(--ink-2)}
+.wd-k .wd-d summary p b{color:var(--ink)}
+.wd-more{margin:-4px 0 12px 40px}
+.wd-c{display:none}.wd-d[open] .wd-c{display:inline}.wd-d[open] .wd-e{display:none}
+.wd-d summary time{min-width:0}
+html:root .orl-t{border-radius:0;background:transparent!important;border:1px solid currentColor;padding:1px 8px}
+html:root .orl-opp{color:var(--ink)!important}html:root .orl-risk{color:var(--news-red)!important}
+.wd-more p{margin:0 0 6px;color:var(--ink-2)}
+.wd-more .wd-src{margin:0}
+@media (max-width:560px){.wd-l .wd-d summary{grid-template-columns:58px 1fr;gap:8px}.wd-l .wd-src{margin-left:66px}.wd-k .wd-d summary{gap:8px}.wd-more{margin-left:36px}}
 </style>
 </head>
 <body>
@@ -3555,6 +3580,18 @@ function weeklyArchiveHTML(wk){
   ${q?`<p class="wk-qs">${hits.length?(zh?`符合「${esc(q)}」：${hits.length} 週`:`${hits.length} week(s) match “${esc(q)}”`):(zh?`找不到符合「${esc(q)}」的週報`:`No report matches “${esc(q)}”`)}</p>`:''}
   <div class="wk-pv" aria-live="polite"><div class="wk-pv-h"><b>${zh?`第 ${wn(w)} 週`:`Week ${wn(w)}`}</b><span>${esc(w.start)} – ${esc(w.end)} · ${zh?`收錄 ${wkNewsN(w)} 則新聞`:`${wkNewsN(w)} news events`}</span>${statusBadge(effStatus('weekly',w.id,w.status))}</div><p>${esc(tx(w.summary).replace(/^(本週重點|This week)[：:]\s*/,''))}</p><a class="wk-pv-go" href="#weekly-${esc(w.id)}">${zh?'讀全文':'Read the report'} →</a></div>`;
 }
+
+function wdDates(refs){ const ds=[...new Set((refs||[]).map(r=>evById(r)?.event_date||((String(r).match(/(\d{4})(\d{2})(\d{2})/)||[]).slice(1).join('-'))).filter(Boolean))].sort(); return ds; }
+function wdMD(d){ return d.slice(5).replace('-','/'); }
+function wdRefs(refs){ const zh=S.lang==='zh'; const ev=[...new Map((refs||[]).map(r=>[r,evById(r)]).filter(x=>x[1])).values()]; if(!ev.length) return ''; return `<p class="wd-src">${zh?'事件紀錄：':'Event log: '}${ev.map(e=>`<a href="#event-${esc(e.id)}">${esc(e.event_date)}</a>`).join('、')}</p>`; }
+function wdDevSec(w){ const zh=S.lang==='zh'; const a=w.developments||[];
+  return `<div class="card"><h3>${zh?'關鍵發現':'Key Developments'}<small>${zh?'皆為已查證事實 · 點一則看全文':'All verified facts · open one for the full text'}</small></h3>${a.length?`<ol class="wd-l">${a.map(i=>{ const ds=wdDates(i.refs); const s=tx(i); const m=s.match(/^(\d{1,2}\/\d{1,2}(?:[–-]\d{1,2}(?:\/\d{1,2})?)?)\s*/); const body=m?s.slice(m[0].length):s; const dl=m?m[1].replace(/^(\d{1,2})\/(\d{1,2})[–-]\1\/(\d{1,2})$/,'$1/$2–$3'):(ds.length?wdMD(ds[0])+(ds.length>1&&ds[ds.length-1]!==ds[0]?'–'+(ds[ds.length-1].slice(5,7)===ds[0].slice(5,7)?ds[ds.length-1].slice(8):wdMD(ds[ds.length-1])):''):'');
+    return `<li><details class="wd-d"><summary><time>${esc(dl)}</time><p>${esc(body)}</p></summary>${wdRefs(i.refs)}</details></li>`; }).join('')}</ol>`:''}</div>`; }
+function wdImpSec(w){ const zh=S.lang==='zh'; let n=0; const a=w.implications||[];
+  return `<div class="card"><h3>${zh?'商業影響':'Business Implications'}<small>${zh?'小組解讀 · 點一則看推論與依據':'Group interpretation · open one for reasoning and sources'}</small></h3><ol class="wd-k">${a.map(i=>{ const st=effStatus('weekly',w.id,'pending'); if(i.kind!=='fact'&&rejHide(st)) return ''; const ps=(i.points&&i.points.length)?i.points:[{lead:null,zh:i.zh,en:i.en}];
+    return ps.map(q=>{ n++; const s=tx(q); const cut=s.search(/[；;]/); const head=cut>0?s.slice(0,cut):s; const rest=cut>0?s.slice(cut+1):'';
+      const hl=q.hl?[].concat(S.lang==='zh'?q.hl.zh:q.hl.en):[]; let hb=esc(head); hl.forEach(h=>{ if(head.includes(h)) hb=hb.replace(esc(h),`<b>${esc(h)}</b>`); });
+      return `<li><details class="wd-d"><summary><span class="wd-n">${n}</span><div><b class="wd-lead">${esc(tx(q.lead||{zh:'',en:''}))}</b><p>${hb}${rest?`<span class="wd-e">…</span><span class="wd-c">；</span>`:''}</p></div></summary><div class="wd-more">${rest?`<p>${esc(rest)}</p>`:''}${wdRefs(i.refs)}</div></details></li>`; }).join(''); }).join('')}</ol></div>`; }
 function weeklyDetail(w){
   const st=effStatus('weekly',w.id,w.status);
   const sparse=(w.developments||[]).length<2;
@@ -3566,9 +3603,9 @@ function weeklyDetail(w){
   ${w.note?`<div class="banner info">${esc(tx(w.note))}</div>`:''}
   ${sparse?`<div class="warnline"><b class="wl-k">${wlK()}</b>${esc(L().sparse)}</div>`:''}
   <p class="lede" style="margin-top:12px">${esc(tx(w.summary))}</p>
-  <div class="grid g2">
-    ${sec(L().keyDev,w.developments,false)}
-    ${sec(L().busImp,w.implications,true)}
+  <div class="grid g2 wkd">
+    ${S.reviewMode?sec(L().keyDev,w.developments,false):wdDevSec(w)}
+    ${S.reviewMode?sec(L().busImp,w.implications,true):wdImpSec(w)}
     ${sec(L().oppsRisks,w.opps_risks,true)}
     ${sec(L().monitor,w.monitor,false)}
   </div>
