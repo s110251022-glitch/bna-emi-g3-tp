@@ -1741,6 +1741,49 @@ html:root .orl-opp{color:var(--ink)!important}html:root .orl-risk{color:var(--ne
 .wd-more p{margin:0 0 6px;color:var(--ink-2)}
 .wd-more .wd-src{margin:0}
 @media (max-width:560px){.wd-l .wd-d summary{grid-template-columns:58px 1fr;gap:8px}.wd-l .wd-src{margin-left:66px}.wd-k .wd-d summary{gap:8px}.wd-more{margin-left:36px}}
+
+.sd-map{display:grid;grid-template-columns:64px 1fr;gap:10px 14px;margin:22px 0 8px;align-items:stretch}
+.sd-lab{font-weight:700;font-size:13px;color:var(--ink-3);writing-mode:horizontal-tb;align-self:center}
+.sd-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sd-n{border-top:2px solid var(--line-2);padding:8px 2px 6px;transition:border-color .2s,color .2s}
+.sd-n b{display:flex;gap:6px;align-items:baseline;font-size:15.5px}.sd-n em{font-style:normal;font-size:11.5px;color:var(--ink-3);font-weight:400}
+.sd-n span{display:block;font-size:13px;color:var(--ink-3);margin-top:2px}
+.sd-n.on{border-top-color:var(--news-red)}.sd-n.on b{color:var(--news-red)}
+.sd-x{border-top:3px double var(--ink);border-bottom:3px double var(--ink);padding:10px 0;text-align:center}
+.sd-x b{font-size:16px}.sd-x span{display:block;font-size:13px;color:var(--ink-3)}
+.sd-h{margin-top:28px}
+.sd-q{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px}
+.sd-q li{border-top:1px solid var(--line)}
+.sd-q a{display:flex;gap:10px;padding:12px 0;color:var(--ink);text-decoration:none}
+.sd-q i{font-style:normal;font-weight:700;font-size:20px;line-height:1;color:var(--ink-3)}
+.sd-q b{display:block;font-size:15px;margin-bottom:2px}.sd-q span{font-size:14px;color:var(--ink-2)}
+.sd-q li.on{border-top:3px solid var(--news-red)}.sd-q li.on i,.sd-q li.on b{color:var(--news-red)}
+.sd-q a:hover b{color:var(--news-red)}
+.sd-a{margin-top:18px;border-top:2px solid var(--ink);padding-top:12px}
+.sd-trace{font-size:12.5px;color:var(--ink-3);margin:0 0 10px}
+.sd-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.sd-cols>div+div{border-left:1px solid var(--line);padding-left:28px}
+.sd-cols h3{font-size:16px;margin:4px 0 6px}.sd-cols h3 small{font-weight:400;font-size:12px;color:var(--ink-3);margin-left:8px;border:1px solid var(--ink-3);padding:0 5px}
+.sd-f{list-style:none;padding:0;margin:0}
+.sd-f li{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.sd-f li:first-child{border-top:0}
+.sd-f time{font-weight:700;color:var(--ink-2);font-size:13.5px;font-variant-numeric:tabular-nums}
+.sd-f p{margin:0}.sd-ev{font-size:12.5px;color:var(--ink-3);margin-left:4px}
+.sd-it{display:grid;grid-template-columns:86px 1fr;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.sd-k{font-size:13.5px;color:var(--news-red)}.sd-it.gap .sd-k{color:var(--ink-3)}
+.sd-it p{margin:0}.sd-pend{font-size:12px;color:var(--ink-3);border:1px solid var(--line-2);padding:0 6px;margin-left:8px;white-space:nowrap}
+.sd-next{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.sd-next>span{font-size:13px;color:var(--ink-3);margin-right:4px}
+@media (max-width:760px){.sd-map{grid-template-columns:1fr}.sd-lab:empty{display:none}.sd-lab{margin-top:4px}
+ .sd-row{grid-template-columns:1fr 1fr}.sd-q{grid-template-columns:1fr}.sd-cols{grid-template-columns:1fr}.sd-cols>div+div{border-left:0;padding-left:0;margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.sd-it{grid-template-columns:1fr;gap:4px}}
+
+.bm-sub{display:flex;flex-direction:column;margin:2px 0 6px 46px;border-left:1px solid var(--line-2)}
+.bm-sub a{display:flex;gap:10px;align-items:baseline;padding:7px 12px;font-size:15px;color:var(--ink-3);text-decoration:none}
+.bm-sub a:hover{color:var(--ink)}
+.bm-sub a.on{color:var(--news-red);font-weight:700;margin-left:-1px;border-left:2px solid var(--news-red);padding-left:11px}
+.sn-sn{font-size:12.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}.bm-sub a.on .sn-sn{color:var(--news-red)}
+.sm-snl .bm-sub a,.bm-sub a{display:flex!important;justify-content:flex-start;grid-template-columns:none;border-radius:0;background:none!important}
+html .bm-sub a{margin:0!important;padding:7px 12px!important;align-self:stretch!important;width:auto!important}html .bm-sub a.on{margin-left:-1px!important;padding-left:11px!important}
 </style>
 </head>
 <body>
@@ -1783,7 +1826,7 @@ const SEED = {"events": [{"id": "e-20261119-jetmall-aerotropolis", "event_date":
 const U = {
  zh:{
   title:"7-ELEVEN Taiwan 商業新聞分析", sub:"第 3 組 · 課程專題",
-  nav:{home:"首頁",bmc:"商業模式 BMC",pestel:"PESTEL",finance:"Financial BI",news:"News DA",weekly:"每週情報",glossary:"詞彙表",about:"團隊與方法",review:"審核"},
+  nav:{home:"首頁",bmc:"商業模式 BMC",sd:"供給 × 需求",pestel:"PESTEL",finance:"Financial BI",news:"News DA",weekly:"每週情報",glossary:"詞彙表",about:"團隊與方法",review:"審核"},
   lastUpdate:"最後資料更新", reviewState:"分析審核", srcLive:"資料來源：即時資料庫", srcSnap:"資料來源：已發布快照", lastRun:"最近一次 Agent 執行",
   ok:"成功", failed:"失敗", loading:"連線資料庫中…", dbSlow:"資料庫暫時無法連線，先顯示已發布快照；資料可能不是最新。",
   updateFailed:(a,b)=>`最近一次更新失敗（${a}）。以下保留上次成功發布的內容與時間（${b}）。`,
@@ -1828,7 +1871,7 @@ const U = {
  },
  en:{
   title:"7-ELEVEN Taiwan Business News Analysis", sub:"Group 3 · course project",
-  nav:{home:"Home",bmc:"Business Model",pestel:"PESTEL",finance:"Financial BI",news:"News DA",weekly:"Weekly Intelligence",glossary:"Glossary",about:"Team & Methods",review:"Review"},
+  nav:{home:"Home",bmc:"Business Model",sd:"Supply × Demand",pestel:"PESTEL",finance:"Financial BI",news:"News DA",weekly:"Weekly Intelligence",glossary:"Glossary",about:"Team & Methods",review:"Review"},
   lastUpdate:"Last data update", reviewState:"Analysis review", srcLive:"Source: live database", srcSnap:"Source: published snapshot", lastRun:"Last Agent run",
   ok:"success", failed:"failed", loading:"Connecting to database…", dbSlow:"The database can't be reached yet; showing the published snapshot, which may be out of date.",
   updateFailed:(a,b)=>`The latest update failed (${a}). Showing the last successfully published content from ${b}.`,
@@ -2130,6 +2173,7 @@ function render(){if(window.Chart&&!Chart.__tf){try{Chart.defaults.font.family=g
   else if(r==='news'||r.startsWith('news-')) { const t=r==='news'?'log':r.slice(5); S.daTab=DA_TABS.includes(t)?t:'log'; html=viewNews(); }
   else if(r.startsWith('event-')) { html=viewNews(); }
   else if(r==='weekly'||r.startsWith('weekly-')) html=viewWeekly(r.startsWith('weekly-')?r.slice(7):null);
+  else if(r==='sd') html=viewSD();
   else if(r.startsWith('insight-')) html=viewInsight(r.slice(8));
   else if(r==='review') html=viewReview();
   else if(r==='about') html=viewAbout();
@@ -2146,8 +2190,9 @@ function render(){if(window.Chart&&!Chart.__tf){try{Chart.defaults.font.family=g
   if(r==='finance'||r.startsWith('finance-')) drawFinanceCharts();
   try{ scPaint(); }catch(e){}
   if(r==='glossary'||r.startsWith('glossary-')){ renderGlossaryList(); if(r.startsWith('glossary-')){ const id=r.slice(9); setTimeout(()=>{ const c=document.getElementById('gl-'+id); if(c){ const hd=document.querySelector('header.top'); window.scrollTo({top:c.getBoundingClientRect().top+window.scrollY-((hd&&hd.offsetHeight)||0)-12, behavior:'smooth'}); c.classList.add('gl-flash'); setTimeout(()=>c.classList.remove('gl-flash'),1600); } },30); } }
-  { const its=menuItems(); const i=its.findIndex(x=>x.on&&(x.href==='#'+r||/^(news|finance)-/.test(r))); const h=main.querySelector('h1'); if(i>0&&h&&!h.querySelector('.h1-n')){ h.insertAdjacentHTML('afterbegin',`<span class="h1-n" aria-hidden="true">${i}.</span>`); h.classList.add('h1-num'); } }
-  { const sec=x=>!x?'':(x.startsWith('event-')||x.startsWith('da-'))?'news':x.split('-')[0]; const prev=S.nav.length>=2?S.nav[S.nav.length-2]:null;
+  { const its=menuItems(); const i=its.findIndex(x=>x.on&&(x.href==='#'+r||/^(news|finance)-/.test(r))); const h=main.querySelector('h1'); if(r==='sd'){ const bi=its.findIndex(x=>x.ic==='bmc'); if(bi>0&&h&&!h.querySelector('.h1-n')){ h.insertAdjacentHTML('afterbegin',`<span class="h1-n" aria-hidden="true">${bi}.2</span>`); h.classList.add('h1-num'); } }
+  if(i>0&&h&&!h.querySelector('.h1-n')){ h.insertAdjacentHTML('afterbegin',`<span class="h1-n" aria-hidden="true">${i}.</span>`); h.classList.add('h1-num'); } }
+  { const sec=x=>!x?'':(x.startsWith('event-')||x.startsWith('da-'))?'news':x==='sd'?'bmc':x.split('-')[0]; const prev=S.nav.length>=2?S.nav[S.nav.length-2]:null;
     if(r!=='home'&&prev&&sec(prev)!==sec(r)&&!main.querySelector('.backnav')){ const zh=S.lang==='zh'; main.insertAdjacentHTML('afterbegin',`<div class="backnav"><button type="button" class="btn small back-main" data-act="goback">← ${esc((zh?'返回 ':'Back to ')+routeLabel(prev))}</button></div>`); } }
   glClose(); glAnnotate(main); a11yTips(main); a11yTips(document.getElementById('modal'));
   if(S.jumpTo&&r==='bmc'){ const id=S.jumpTo; S.jumpTo=null; setTimeout(()=>{ const c=document.getElementById(id); if(c){ const hd=document.querySelector('header.top'); window.scrollTo({top:c.getBoundingClientRect().top+window.scrollY-((hd&&hd.offsetHeight)||0)-12,behavior:'smooth'}); } },60); }
@@ -2511,7 +2556,7 @@ function pvHTML(cur,st,srcAll,bmcName){
   </div>`;
 }
 /* ---------------- Financial BI ---------------- */
-const DESK_ON=false; // 投資人儀表：待 Financial BI 負責組員同意後改 true
+const DESK_ON=true; // 投資人儀表：待 Financial BI 負責組員同意後改 true
 const FIN_TABS=['overview','revenue','profit','rs','cs','ops'].concat(DESK_ON?['desk']:[],['verify']);
 const DISC_TAB={'d-rs-growth':'rs','d-diversify':'rs','d-gm':'profit','d-cs-opex':'cs','d-parent':'cs','d-balance':'profit'};
 const FIN_META={overview:['','KPI 總覽','全部指標一覽','KPI overview','All indicators'],
@@ -3552,6 +3597,59 @@ function drawNewsCharts(){
               y:{stacked:true,beginAtZero:true,grid:{color:cssVar('--line')},ticks:{color:cssVar('--ink-2'),precision:0},border:{display:false},title:{display:true,text:zh?'事件數（則）':'Events',color:cssVar('--ink-3'),font:{size:11}}}}})}));
 }
 
+
+
+function bmcSubNav(){ const r=route().name; const zh=S.lang==='zh'; const on=r==='sd'?'sd':'bmc';
+  return `<div class="bm-sub">${[['bmc',zh?'商業模式畫布':'Canvas'],['sd',zh?'供給 × 需求':'Supply × Demand']].map(([k,t],j)=>`<a href="#${k}" class="${on===k?'on':''}"${on===k?' aria-current="page"':''}><span class="sn-sn">${j+1}</span>${esc(t)}</a>`).join('')}</div>`; }
+function bmcChap(cur){ const zh=S.lang==='zh'; return subTabsHTML([{href:'#bmc',on:cur==='bmc',n:'1',t:zh?'商業模式畫布':'Canvas',s:zh?'九個區塊':'Nine blocks'},{href:'#sd',on:cur==='sd',n:'2',t:zh?'供給 × 需求':'Supply × Demand',s:zh?'供需對照':'How they meet'}]); }
+/* ---------------- Supply × Demand ---------------- */
+const SD_NODES={
+ s:[{k:'sup',zh:'供應商／代工',en:'Suppliers',szh:'鮮食、乳源',sen:'Fresh food, dairy'},{k:'log',zh:'物流',en:'Logistics',szh:'捷盟、大智通、統昶、園區',sen:'Group logistics firms, hubs'},{k:'ops',zh:'門市作業',en:'Store operations',szh:'微型倉、自助結帳',sen:'Micro-hubs, self-checkout'},{k:'last',zh:'最後一哩',en:'Last mile',szh:'店轉宅、到店取',sen:'Delivery, store pickup'}],
+ d:[{k:'ta',zh:'誰在買',en:'Who buys',tag:'TA',szh:'高頻客、網購族、賣家',sen:'Regulars, online shoppers, sellers'},{k:'vp',zh:'為什麼來',en:'Why they come',tag:'VP',szh:'就近、鮮食飲品',sen:'Proximity, food and drinks'},{k:'ch',zh:'怎麼接觸',en:'How they reach us',tag:'CH',szh:'門市、App、電商',sen:'Stores, app, e-commerce'},{k:'cr',zh:'為什麼回來',en:'Why they return',tag:'CR',szh:'會員、點數、訂閱',sen:'Membership, points, subscription'}]};
+const SD_PAIRS=[
+ {zh:'鮮食與飲品',en:'Fresh food and drinks', qzh:'鮮食和飲品的需求在成長，供應端穩不穩？', qen:'Demand for fresh food and drinks is growing — is supply steady?', hit:['sup','log','vp','ta'],
+  d:[['e-20250731-h1','公司稱鮮食、CITY 系列與飲料帶動台灣 7-ELEVEN 銷售（公司說法）','The company says fresh food, CITY drinks and beverages drove sales (company claim)'],['e-20251002-teabar500','茶 Bar 展店破 500 家，單店現作飲品業績成長三成','Tea Bar passed 500 stores; made-to-order drink sales per store up 30%'],['e-20260807-cup','自帶杯使用率由 2022 年 12% 升至 2026 年 22%','Own-cup usage rose from 12% (2022) to 22% (2026)']],
+  s:[['e-20260708-oilrecall','中聯油脂案：80 款聯華代工鮮食下架','Chung Lien oil case: 80 contract-made fresh items pulled'],['e-20261113-dairy','鮮乳不足時改用進口乳源（上下游調查）','Imported milk used when fresh milk runs short (investigative report)'],['e-20251229-xinshi','集團新市物流園區啟用，約 100 億元（含捷盟、統昶、大智通）','Group Xinshi logistics park opened, about NT$10bn']],
+  it:{zh:'需求端靠鮮食與現作飲品做差異化；供給端的兩次風險都出在代工與原料，不在門市。兩件都是單一事件，不能推論發生頻率。',en:'Demand leans on fresh food and drinks for differentiation; both supply-side shocks came from contract makers and raw materials, not stores. Two single events cannot show frequency.'},
+  gap:{zh:'鮮食營收占比與客單價（PSD）成長率都未揭露。',en:'Fresh-food revenue share and PSD growth are not disclosed.'}},
+ {zh:'網購與寄取件',en:'Online orders and parcels', qzh:'統一超蓋物流園區，是在追哪一群人的需求？', qen:'Which customers are the logistics investments chasing?', hit:['log','ops','last','ta','ch'],
+  d:[['e-20251210-shipping','賣貨便會員破 660 萬；國際交貨便可寄 11 個國家及地區','Seller platform passed 6.6m members; cross-border shipping to 11 markets'],['e-2025-pchome','PChome 加入 uniopen，與 7-ELEVEN 推「超速配」','PChome joined uniopen and launched fast store delivery with 7-ELEVEN'],['e-20261105-community','7-ELEVEN 強調店轉宅與 i住家社區串聯','7-ELEVEN stresses store-to-home delivery and community services']],
+  s:[['e-20251120-microhub','門市後場「自動化取貨微型倉」合作計畫','Automated pickup micro-hub project in store back rooms'],['e-20261118-logistics-deals','大智通三筆物流相關交易：台中港、桃園航空城、台南關廟','Three logistics deals by a parcel subsidiary'],['e-20240315-aerotropolis','北區智慧物流園區約 235 億元，預計 2029 年啟用','NT$23.5bn northern smart logistics park, due 2029']],
+  it:{zh:'物流投資對應的不只是門市補貨，也對應網購取件與賣家寄件這群人。這是小組推論，公司沒有說明投資與哪類需求的比例。',en:'Logistics spending serves parcel and seller demand, not just store replenishment. This is our inference; the company gives no split.'},
+  gap:{zh:'寄取件與電商相關收入未單獨揭露，無法算出投資回收。',en:'Parcel and e-commerce revenue is not disclosed separately, so payback cannot be estimated.'}},
+ {zh:'價格與成本',en:'Prices and costs', qzh:'促銷和會員在搶需求，代價落在供給端哪裡？', qen:'Promotions and membership win demand — where does the cost land?', hit:['ops','cr','vp'],
+  d:[['e-20261105-cpi','10 月 CPI 年增 2.33%，連 6 個月高於 2%','October CPI +2.33% YoY, above 2% for six months'],['e-20261111-drinkpromo','CITY 咖啡茶飲多杯優惠（11/13–11/21）','Multi-cup coffee and tea deals (13–21 Nov)'],['e-20260414-prima1y','PRIMA 訂閱會員平均貢獻約一般會員 12 倍（公司說法）','PRIMA subscribers spend about 12× a regular member (company claim)']],
+  s:[['e-20261029-q3results','第三季營收 +7.02%，營業利益 −1.8%','Q3 revenue +7.02%, operating income −1.8%'],['e-20250926-wage2026','2026 年最低工資調幅 3.18%','2026 minimum wage up 3.18%'],['e-20251201-costctrl','法說：省力化、自助結帳、AI 能源監控','Investor deck: labor-saving, self-checkout, AI energy control']],
+  it:{zh:'需求端用促銷和會員綁住顧客，供給端的人力與費用在上升，兩邊同時擠壓利潤。只能說同期出現，不做因果歸因。',en:'Promotions and membership hold demand while labor and costs rise, squeezing profit from both sides. Co-occurrence only; no causal attribution.'},
+  gap:{zh:'促銷成本與會員點數成本未揭露。',en:'Promotion and loyalty-point costs are not disclosed.'}}];
+function sdFact(x){ const zh=S.lang==='zh'; const e=evById(x[0]); const d=e?e.event_date:''; return `<li><time>${esc(d?d.slice(0,7).replace('-','/'):'')}</time><p>${esc(zh?x[1]:x[2])}${e?` <a class="sd-ev" href="#event-${esc(x[0])}">${zh?'事件':'event'}</a>`:''}</p></li>`; }
+function viewSD(){
+  const zh=S.lang==='zh'; const i=Math.max(0,Math.min(SD_PAIRS.length-1,S.sdSel||0)); const P=SD_PAIRS[i];
+  const node=(n,side)=>`<div class="sd-n${P.hit.includes(n.k)?' on':''}"><b>${esc(zh?n.zh:n.en)}${n.tag?`<em>${n.tag}</em>`:''}</b><span>${esc(zh?n.szh:n.sen)}</span></div>`;
+  const nEv=P.d.length+P.s.length;
+  return `<h1>${zh?'供給 × 需求':'Supply × Demand'}</h1>
+  <p class="lede">${zh?'依 W14 課堂架構：供應鏈（Supply Chain）與需求端（Demand-side）透過商業模式的「交換」連在一起。上排是東西怎麼送到門市，下排是誰、為什麼、從哪裡來買。這是示意模型，不是已查證的完整供應鏈；每個節點只放本站已收錄、可點回來源的事件。':'Following the W14 framework, the supply chain and the demand side meet through the business model\'s exchange. Top: how goods reach stores. Bottom: who buys, why and through which channel. An illustrative model, not a verified full supply chain; nodes only use events recorded on this site.'}</p>
+  <div class="sd-map">
+   <div class="sd-lab">${zh?'供給端':'Supply'}</div><div class="sd-row">${SD_NODES.s.map(n=>node(n)).join('')}</div>
+   <div class="sd-lab"></div><div class="sd-x"><b>${zh?'交換：門市 7,359 家與 OPENPOINT':'Exchange: 7,359 stores and OPENPOINT'}</b><span>${zh?'看得到的結果：營收、店數、寄取件量':'Visible results: revenue, store count, parcel volume'}</span></div>
+   <div class="sd-lab">${zh?'需求端':'Demand'}</div><div class="sd-row">${SD_NODES.d.map(n=>node(n)).join('')}</div>
+  </div>
+  <h2 class="sd-h">${zh?'對照題':'Questions'}</h2>
+  <ol class="sd-q">${SD_PAIRS.map((p,j)=>`<li class="${j===i?'on':''}"><a href="#sd" data-act="sd-sel" data-v="${j}" aria-pressed="${j===i}"><i>${j+1}</i><span><b>${esc(zh?p.zh:p.en)}</b>${esc(zh?p.qzh:p.qen)}</span></a></li>`).join('')}</ol>
+  <section class="sd-a" aria-live="polite">
+   <p class="sd-trace">${zh?`本題引用 ${nEv} 則事件：需求端 ${P.d.length}、供給端 ${P.s.length} · 日期與數字已對過原始來源 · 資料截至 ${esc(S.data.snapshot_date||'')}`:`${nEv} events cited: ${P.d.length} demand, ${P.s.length} supply · dates and figures checked against sources · data as of ${esc(S.data.snapshot_date||'')}`}</p>
+   <div class="sd-cols"><div><h3>${zh?'需求端看到什麼':'What demand shows'}<small>${zh?'事實':'Facts'}</small></h3><ul class="sd-f">${P.d.map(sdFact).join('')}</ul></div>
+   <div><h3>${zh?'供給端發生什麼':'What supply shows'}<small>${zh?'事實':'Facts'}</small></h3><ul class="sd-f">${P.s.map(sdFact).join('')}</ul></div></div>
+   <div class="sd-it"><b class="sd-k">${zh?'小組解讀':'Interpretation'}</b><p>${esc(zh?P.it.zh:P.it.en)}<span class="sd-pend">${zh?'待組員審核':'pending review'}</span></p></div>
+   <div class="sd-it gap"><b class="sd-k">${zh?'證據缺口':'Evidence gap'}</b><p>${esc(zh?P.gap.zh:P.gap.en)}</p></div>
+   <div class="sd-next"><span>${zh?'接著問':'Ask next'}</span>
+    ${S.sample===false?'':`<button type="button" class="btn small" data-act="sd-ask" data-q="${esc(zh?P.qzh:P.qen)}">${zh?'讓 Agent 回答這一題':'Ask the Agent this'}</button>`}
+    <a class="btn small" href="#finance">${zh?'對照 Financial BI':'Compare Financial BI'}</a>
+    <a class="btn small" href="#bmc">${zh?'看 BMC 通路與顧客關係':'See BMC CH and CR'}</a></div>
+  </section>
+  <div class="card" id="sd-askbox" style="margin-top:18px"><h3>${esc(L().askTitle)}</h3>${askHTML()}</div>`;
+}
+
 /* ---------------- Weekly ---------------- */
 function viewWeekly(sel){
   const wk=[...(S.data.weekly||[])].sort((a,b)=>b.start.localeCompare(a.start));
@@ -3793,6 +3891,7 @@ const NAV_IC={
  glossary:'<path d="M5 5a2 2 0 0 1 2-2h12v16H7a2 2 0 0 0-2 2z"/><path d="M5 19V5M9 7h6"/>',
  review:'<circle cx="12" cy="12" r="8"/><path d="M8.5 12.5l2.3 2.3 4.7-5"/>',
  about:'<circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.3"/><path d="M15.5 14a4.5 4.5 0 0 1 5 5"/>',
+ sd:'<path d="M4 7h12M4 17h12"/><path d="M14 4l3 3-3 3M10 14l-3 3 3 3"/><path d="M20 7v10"/>',
  trend:'<path d="M4 19h16"/><path d="M5 15l4-4 3 3 6-6"/>',
  tags:'<path d="M4 12V5h7l8 8-7 7z"/><circle cx="8" cy="9" r="1.2"/>',
  info:'<circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8h.01"/>'};
@@ -3800,7 +3899,7 @@ const navIcon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${NAV_IC[k]||NAV_I
 function paintSide(items){
   const el=document.getElementById('sn-list'); if(!el) return; const zh=S.lang==='zh';
   el.setAttribute('aria-label', zh?'網站選單':'Site menu');
-  el.innerHTML=items.map((it,i)=>{ const a=zh?it.zh:it.en, b=zh?it.en:it.zh; return `<a href="${esc(it.href)}" class="${it.on?'on':''}" ${it.on?'aria-current="page"':''} ${b&&b!==a?`title="${esc(b)}"`:''}><span class="sn-n" aria-hidden="true">${i}</span><span class="sn-i">${navIcon(it.ic)}</span><span>${esc(a)}</span></a>${it.ic==='review'?revSubNav():''}`; }).join('');
+  el.innerHTML=items.map((it,i)=>{ const a=zh?it.zh:it.en, b=zh?it.en:it.zh; return `<a href="${esc(it.href)}" class="${it.on?'on':''}" ${it.on?'aria-current="page"':''} ${b&&b!==a?`title="${esc(b)}"`:''}><span class="sn-n" aria-hidden="true">${i}</span><span class="sn-i">${navIcon(it.ic)}</span><span>${esc(a)}</span></a>${it.ic==='review'?revSubNav():''}${it.ic==='bmc'&&it.on?bmcSubNav():''}`; }).join('');
 }
 const sideMQ = window.matchMedia ? matchMedia('(min-width:761px)') : {matches:false,addEventListener(){}};
 function syncHdr(){ const h=document.querySelector('header.top'); if(h) document.documentElement.style.setProperty('--hdr-h', h.offsetHeight+'px'); }
@@ -3809,7 +3908,7 @@ try{ if(lsGet('bna-side2')!=='off') document.body.classList.add('side-on'); }cat
 function menuItems(){
   const r=route().name;
   const keys=['home','pestel','bmc','finance','news','weekly','glossary','about'].concat(S.reviewMode?['review']:[]);
-  const cur = r.startsWith('glossary')?'glossary':r.startsWith('insight')?'home':r.startsWith('weekly')?'weekly':r.startsWith('event')||r.startsWith('news')?'news':r.startsWith('bmc')?'bmc':r.startsWith('pestel')?'pestel':r.startsWith('finance')?'finance':r;
+  const cur = r.startsWith('glossary')?'glossary':r.startsWith('insight')?'home':r.startsWith('weekly')?'weekly':r.startsWith('event')||r.startsWith('news')?'news':(r.startsWith('bmc')||r==='sd')?'bmc':r.startsWith('pestel')?'pestel':r.startsWith('finance')?'finance':r;
   let n=0;
   return keys.map(k=>({href:'#'+k, on:cur===k, n: k==='home'?'⌂':(k==='review'?'✓':String(++n)), zh:U.zh.nav[k], en:U.en.nav[k], ic:k}));
 }
@@ -3820,7 +3919,7 @@ function paintMenu(items){
   const x=document.getElementById('sm-close'); if(x) x.setAttribute('aria-label', zh?'關閉選單':'Close menu');
   list.setAttribute('aria-label', zh?'網站選單':'Site menu'); paintSide(items); if(mb&&sideMQ.matches) mb.setAttribute('aria-expanded', document.body.classList.contains('side-on')); const hb=document.getElementById('home-btn'); if(hb) hb.setAttribute('aria-label', zh?'回首頁':'Home'); setTimeout(syncHdr,0);
   list.className='sn-list sm-snl';
-  list.innerHTML = items.map((it,i)=>{ const a=zh?it.zh:it.en, b=zh?it.en:it.zh; return `<a href="${esc(it.href)}" class="${it.on?'on':''}" ${it.on?'aria-current="page"':''} ${b&&b!==a?`title="${esc(b)}"`:''}><span class="sn-n" aria-hidden="true">${i}</span><span class="sn-i">${navIcon(it.ic)}</span><span>${esc(a)}</span></a>${it.ic==='review'?revSubNav():''}`; }).join('');
+  list.innerHTML = items.map((it,i)=>{ const a=zh?it.zh:it.en, b=zh?it.en:it.zh; return `<a href="${esc(it.href)}" class="${it.on?'on':''}" ${it.on?'aria-current="page"':''} ${b&&b!==a?`title="${esc(b)}"`:''}><span class="sn-n" aria-hidden="true">${i}</span><span class="sn-i">${navIcon(it.ic)}</span><span>${esc(a)}</span></a>${it.ic==='review'?revSubNav():''}${it.ic==='bmc'&&it.on?bmcSubNav():''}`; }).join('');
 }
 function menuOpen(){ const m=document.getElementById('side-menu'); if(!m) return; m.hidden=false; document.body.classList.add('menu-open'); requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add('open'))); const b=document.getElementById('menu-btn'); if(b) b.setAttribute('aria-expanded','true'); const on=m.querySelector('#sm-list a.on')||m.querySelector('#sm-list a'); setTimeout(()=>{ (document.getElementById('sm-close')||on).focus(); },60); }
 function menuClose(focusBtn){ const m=document.getElementById('side-menu'); if(!m||m.hidden) return; m.classList.remove('open'); document.body.classList.remove('menu-open'); const b=document.getElementById('menu-btn'); if(b) b.setAttribute('aria-expanded','false'); setTimeout(()=>{ m.hidden=true; },220); if(focusBtn&&b) b.focus(); }
@@ -3848,6 +3947,7 @@ function pgSubList(){
     return {cur:'#finance-'+cur, items:FIN_TABS.map(k=>{ const m=FIN_META[k]||['',k,'',k,'']; return {href:'#finance-'+k, lab:(m[0]?m[0]+' ':'')+(zh?m[1]:m[3])}; })}; }
   if(r==='news'||(r.startsWith('news-')&&!r.startsWith('news-path'))){ const cur=DA_TABS.includes(S.daTab)?S.daTab:'log';
     return {cur:'#news-'+cur, items:DA_TABS.map(k=>{ const m=daMeta(k); return {href:'#news-'+k, lab:(m.n?m.n+' ':'')+m.t}; })}; }
+  if(r==='bmc'||r==='sd'){ return {cur:r==='sd'?'#sd':'#bmc', items:[{href:'#bmc',lab:zh?'商業模式畫布':'Business Model Canvas'},{href:'#sd',lab:zh?'供給 × 需求':'Supply × Demand'}]}; }
   if(r==='pestel'||r.startsWith('pestel-')){ const dims=[...(S.data.pestel||[])].sort((a,b)=>a.order-b.order); if(!dims.length) return null;
     const sel=r.startsWith('pestel-')?r.slice(7):null; const cur=(dims.find(x=>x.id===sel)||dims.find(x=>x.id==='P')||dims[0]).id;
     return {cur:'#pestel-'+cur, items:dims.map(p=>({href:'#pestel-'+p.id, lab:(p.id==='EN'?'E':p.id)+' '+tx(p.name).replace(/ .*$/,'')}))}; }
@@ -4235,6 +4335,8 @@ document.addEventListener('click',ev=>{
     if(act==='rv-force'){ const box=a.closest('[data-rvbox]'); const inp=box&&box.querySelector('.rv-note'); const note=(inp&&inp.value||'').trim().slice(0,300); setReview(a.dataset.k,a.dataset.id,a.dataset.v,note); return; }
     const y=window.scrollY; const dr=document.querySelector('#modal .drawer'); const dy=dr?dr.scrollTop:0; render(); window.scrollTo(0,y); const dr2=document.querySelector('#modal .drawer'); if(dr2) dr2.scrollTop=dy; return;
   }
+  if(act==='sd-sel'){ S.sdSel=+a.dataset.v; const y=window.scrollY; render(); window.scrollTo(0,y); return; }
+  if(act==='sd-ask'){ S.askText=a.dataset.q; S.askOut=''; const y=window.scrollY; render(); window.scrollTo(0,y); const b=document.getElementById('sd-askbox'); if(b) b.scrollIntoView({behavior:'smooth',block:'center'}); return; }
   if(act==='ask'){ doAsk(); return; }
   if(act==='video'){ const m=document.getElementById('video-msg'); if(m) m.hidden=false; return; }
 });
