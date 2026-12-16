@@ -3114,7 +3114,10 @@ function agCompute(run){ const zh=S.lang==='zh'; const T=(a,b)=>zh?a:b; const qd
 
 function agAnsHL(s){ const P=[/沒有完全變成獲利/,/獲利也跟上/,/獲利大致跟著營收成長/,/營業利益率(下降|上升) [\d.]+ 個百分點/,/不算突然變動/,/列為「突然變動」/,/屬於離群值/,/是網站收錄 \d+ 季中最(高|低)/,/所以營業利益率較低/,/(毛利率|費用率) [\d.]+%/,
   /not all of it reached profit/,/profit kept up/,/profit roughly kept pace/,/operating margin (fell|rose) [\d.]+ pp/,/so it is not an abrupt change/,/so it counts as an abrupt change/,/an outlier/,/the (highest|lowest) of the \d+ quarters on the site/,/so its operating margin is lower/,/(Gross margin|Expense ratio) was [\d.]+%/];
-  const hs=[]; P.forEach(re=>{ const m=s.match(re); if(m) hs.push(m[0]); }); return hlBody({zh:s,en:s,hl:{zh:hs,en:hs}}); }
+  P.push(/營收減少 [\d.]+%/,/營業利益率 [+−-][\d.]+ 個百分點/,/營業利益約? [+−-][\d.]+%/,/不推估/,/Revenue fell [\d.]+%/,/operating margin moved [+−-][\d.]+ pp/,/operating income (about )?[+−-][\d.]+%/,/rather than estimate/);
+  const hs=[]; P.forEach(re=>{ const m=s.match(re); if(m&&!hs.some(h=>h.includes(m[0])||m[0].includes(h))) hs.push(m[0]); });
+  if(!hs.length){ const m=s.match(/^[^，。；,.;]+/); if(m) hs.push(m[0]); }
+  return hlBody({zh:s,en:s,hl:{zh:hs,en:hs}}); }
 function agRunHTML(run,anim){ const zh=S.lang==='zh'; const T=(a,b)=>zh?a:b; const o=agCompute(run); const d=(i)=>anim?` style="animation-delay:${(i*0.32).toFixed(2)}s"`:'';
   const ns=o.steps.length; const dt=new Date(run.at);
   return `<article class="ag-run${anim?' anim':''}" aria-live="polite">
@@ -5702,5 +5705,7 @@ function boot(){
 }
 S.dbState='snapshot'; S.sample=false; S.revLoaded=true; render(); /* GitHub Pages: static snapshot, no database, no AI */
 </script>
+<script>(function(){function fitHero(){var el=document.querySelector('.hero2-top');if(!el)return;el.style.paddingBottom='';if(innerWidth<900||innerHeight<560)return;var b=el.getBoundingClientRect().bottom+(window.scrollY||0);var extra=Math.round(innerHeight-2-b);if(extra>0&&extra<=320)el.style.paddingBottom=(22+extra)+'px';}
+var t;function later(){clearTimeout(t);t=setTimeout(fitHero,60);}addEventListener('load',function(){fitHero();setTimeout(fitHero,400);});addEventListener('resize',later);addEventListener('hashchange',function(){setTimeout(fitHero,120);});document.addEventListener('click',function(){setTimeout(fitHero,150);},true);try{new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}})();</script>
 </body>
 </html>
