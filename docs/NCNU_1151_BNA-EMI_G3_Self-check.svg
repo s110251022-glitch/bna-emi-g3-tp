@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 840 1188" role="img" aria-labelledby="svg-title svg-desc" xml:lang="en">
+  <title id="svg-title">BNA TP Final Self-check Record</title>
+  <desc id="svg-desc">G3  7-ELEVEN TAIWAN | https://s110251022-glitch.github.io/bna-emi-g3-tp/ | 23 / 23</desc>
+  <defs>
+    <g id="checked" aria-hidden="true">
+      <rect x="0" y="0" width="16" height="16" fill="#0A0A0A"/>
+      <path d="M3.2 8.2l3.1 3.1 6.5-6.5" stroke="#FAFAFA" stroke-width="2" fill="none"/>
+    </g>
+    <g id="unchecked" aria-hidden="true">
+      <rect x="1" y="1" width="14" height="14" fill="#FAFAFA" stroke="#0A0A0A" stroke-width="2"/>
+    </g>
+  </defs>
+  <style>
+    text { fill:#0A0A0A; font-family:Arial,"Microsoft JhengHei","PingFang TC",sans-serif; }
+    .display { font-family:"Archivo Black",Impact,"Arial Black","Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",sans-serif; font-weight:900; font-synthesis-weight:none; }
+    .mono { font-family:"Courier New",Courier,monospace; }
+    .white { fill:#FAFAFA; }
+    .secondary { fill:#525252; }
+    .muted-inv { fill:#D4D4D4; }
+    .rule { stroke:#0A0A0A; stroke-width:2; fill:none; }
+    .light-rule { stroke:#D4D4D4; stroke-width:1; fill:none; }
+    .section-title { font-weight:700; }
+    .eyebrow { font-size:11px; font-weight:700; letter-spacing:1.32px; }
+  </style>
+  <rect width="840" height="1188" fill="#FAFAFA"/>
+  <rect x="30" y="28" width="780" height="1132" fill="none" stroke="#0A0A0A" stroke-width="2"/>
+  <rect x="30" y="28" width="780" height="68" fill="#0A0A0A"/>
+  <text x="52" y="72" class="display white" font-size="28" letter-spacing="-0.4">1151 BNA-EMI</text>
+  <rect x="656" y="44" width="132" height="36" fill="#176247"/>
+  <text id="svg-tag" x="722" y="67" text-anchor="middle" class="white" font-size="12" font-weight="700" letter-spacing="1.2">SELF-CHECK</text>
+
+  <text id="svg-kicker" x="52" y="132" class="eyebrow secondary">TERM PROJECT · TP FINAL</text>
+  <text id="svg-headline" x="52" y="200" class="display" font-size="64" letter-spacing="-1.92">Self-check Record</text>
+  <text id="svg-byline" x="54" y="232" class="secondary" font-size="14">Reported by the project group</text>
+  <path d="M52 250H788" stroke="#0A0A0A" stroke-width="6"/>
+
+  <rect id="svg-card" x="52" y="268" width="736" height="151" fill="#FAFAFA" stroke="#0A0A0A" stroke-width="2"/>
+  <rect id="svg-card-right" x="534" y="268" width="254" height="151" fill="#0A0A0A"/>
+  <path id="svg-card-rule" d="M534 268V419" class="rule"/>
+  <text id="svg-identity-label" x="70" y="294" class="eyebrow secondary">GROUP / COMPANY NAME</text>
+  <text id="svg-identity" x="70" y="324" font-size="24" font-weight="700"><tspan x="70" y="324">G3  7-ELEVEN TAIWAN</tspan></text>
+  <text id="svg-url-label" x="70" y="354" class="eyebrow secondary">LIVE PROJECT URL</text>
+  <a id="svg-url-link" href="https://s110251022-glitch.github.io/bna-emi-g3-tp/">
+    <text id="svg-url" x="70" y="379" class="mono" font-size="14" style="text-decoration:underline"><tspan x="70" y="379">https://s110251022-glitch.github.io/bna-emi-g3-tp/</tspan></text>
+  </a>
+  <text id="svg-timestamp" x="70" y="402" class="secondary" font-size="12">Exported 16 Dec 2026, 09:33:56 (Taiwan time)</text>
+
+  <text id="svg-total-label" x="554" y="294" class="eyebrow muted-inv">CHECKS COMPLETE</text>
+  <text x="554" y="356" class="display white" font-size="68"><tspan id="svg-done">23</tspan><tspan id="svg-total" dx="8" font-size="24" font-weight="700" fill="#A3A3A3">/ 23</tspan></text>
+  <rect x="554" y="370" width="214" height="8" fill="#525252"/><rect id="svg-bar" x="554" y="370" width="214" height="8" fill="#FAFAFA"/>
+  <text id="svg-status" x="554" y="402" class="muted-inv" font-size="12">All applicable items checked</text>
+
+  <text id="svg-details" x="52" y="462" class="display" font-size="24">Checklist details</text>
+  <path id="svg-column-rule" d="M420 489V1050" class="rule"/>
+<g id="svg-left" transform="translate(52,490) scale(1)"><g transform="translate(0,0)"><path d="M0 0H344" stroke="#0A0A0A" stroke-width="3" fill="none"/><rect x="0" y="8" width="28" height="22" fill="#0A0A0A"/><text x="14" y="23" text-anchor="middle" class="mono white" font-size="12" font-weight="700">01</text><text class="section-title" font-size="17"><tspan x="36" y="25">Submission</tspan></text><g transform="translate(0,35)"><use href="#checked"/><text class="item" font-size="14"><tspan x="25" y="14">Live GitHub Pages URL opens</tspan></text></g><g transform="translate(0,56)"><use href="#checked"/><text class="item" font-size="14"><tspan x="25" y="14">Group PRD ready to attach with the English SVG</tspan></text></g><g transform="translate(0,77)"><use href="#checked"/><text class="item" font-size="14"><tspan x="25" y="14">Moodle title checked</tspan></text></g></g><g transform="translate(0,108)"><path d="M0 0H344" stroke="#0A0A0A" stroke-width="3" fill="none"/><rect x="0" y="8" width="28" height="22" fill="#0A0A0A"/><text x="14" y="23" text-anchor="middle" class="mono white" font-size="12" font-weight="700">02</text><text class="section-title" font-size="17"><tspan x="36" y="25">Content and analysis</tspan></text><g transform="translate(0,35)"><use href="#checked"/><text class="item" font-size="14"><tspan x="25" y="14">Team introductions and D-ID videos (Version 2)</tspan></text></g><g transform="translate(0,56)"><use href="#checked"/><text class="item" font-size="14"><tspan x="25" y="14">Executive summary and BMC included</tspan></text></g><g transform="translate(0,77)"><use href="#checked"/><text class="item" font-size="14"><tspan x="25" y="14">TP-DA news analysis and quarterly trends</tspan></text></g><g transform="translate(0,98)"><use href="#checked"/><text class="item" font-size="14"><tspan x="25" y="14">TP-BI KPIs, revenue streams and cost structure</tspan></text></g><g transform="translate(0,119)"><use href="#checked"/><text class="item" font-size="14"><tspan x="25" y="14">Business insights, conclusion and appendices</tspan></text></g></g><g transform="translate(0,258)"><path d="M0 0H344" stroke="#0A0A0A" stroke-width="3" fill="none"/><rect x="0" y="8" width="28" height="22" fill="#0A0A0A"/><text x="14" y="23" text-anchor="middle" class="mono white" font-size="12" font-weight="700">03</text><text class="section-title" font-size="17"><tspan x="36" y="25">Two-minute animated video</tspan></text><g transform="translate(0,35)"><use href="#checked"/><text class="item" font-size="14"><tspan x="25" y="14">Animated video plays at the live URL</tspan></text></g><g transform="translate(0,56)"><use href="#checked"/><text class="item" font-size="14"><tspan x="25" y="14">Runtime including credits is 1:55–2:05</tspan></text></g><g transform="translate(0,77)"><use href="#checked"/><text class="item" font-size="14"><tspan x="25" y="14">English narration with Chinese and English</tspan><tspan x="25" y="31">subtitles</tspan></text></g></g><g transform="translate(0,383)"><path d="M0 0H344" stroke="#0A0A0A" stroke-width="3" fill="none"/><rect x="0" y="8" width="28" height="22" fill="#0A0A0A"/><text x="14" y="23" text-anchor="middle" class="mono white" font-size="12" font-weight="700">04</text><text class="section-title" font-size="17"><tspan x="36" y="25">Website features and footer</tspan></text><g transform="translate(0,35)"><use href="#checked"/><text class="item" font-size="14"><tspan x="25" y="14">Languages, themes, audio, interaction and</tspan><tspan x="25" y="31">glossary</tspan></text></g><g transform="translate(0,73)"><use href="#checked"/><text class="item" font-size="14"><tspan x="25" y="14">Menu, home navigation and mobile site work</tspan></text></g><g transform="translate(0,94)"><use href="#checked"/><text class="item" font-size="14"><tspan x="25" y="14">Footer shows the instructor in the site language</tspan></text></g></g></g><g id="svg-right" transform="translate(444,490) scale(1)"><g transform="translate(0,0)"><path d="M0 0H344" stroke="#0A0A0A" stroke-width="3" fill="none"/><rect x="0" y="8" width="28" height="22" fill="#0A0A0A"/><text x="14" y="23" text-anchor="middle" class="mono white" font-size="12" font-weight="700">05</text><text class="section-title" font-size="17"><tspan x="36" y="25">Audio guide and media</tspan></text><g transform="translate(0,35)"><use href="#checked"/><text class="item" font-size="14"><tspan x="25" y="14">English and Mandarin voice presets are correct</tspan></text></g><g transform="translate(0,56)"><use href="#checked"/><text class="item" font-size="14"><tspan x="25" y="14">Images and videos work</tspan></text></g></g><g transform="translate(0,87)"><path d="M0 0H344" stroke="#0A0A0A" stroke-width="3" fill="none"/><rect x="0" y="8" width="28" height="22" fill="#0A0A0A"/><text x="14" y="23" text-anchor="middle" class="mono white" font-size="12" font-weight="700">06</text><text class="section-title" font-size="17"><tspan x="36" y="25">Live deployment and the AI Agent</tspan></text><g transform="translate(0,35)"><use href="#checked"/><text class="item" font-size="14"><tspan x="25" y="14">Live Agent shows the result of the task triggered</tspan></text></g><g transform="translate(0,56)"><use href="#checked"/><text class="item" font-size="14"><tspan x="25" y="14">Agent run frequency is documented</tspan></text></g><g transform="translate(0,77)"><use href="#checked"/><text class="item" font-size="14"><tspan x="25" y="14">Earlier and newer reports show run dates and</tspan><tspan x="25" y="31">periods</tspan></text></g></g><g transform="translate(0,212)"><path d="M0 0H344" stroke="#0A0A0A" stroke-width="3" fill="none"/><rect x="0" y="8" width="28" height="22" fill="#0A0A0A"/><text x="14" y="23" text-anchor="middle" class="mono white" font-size="12" font-weight="700">07</text><text class="section-title" font-size="17"><tspan x="36" y="25">Team collaboration</tspan></text><g transform="translate(0,35)"><use href="#checked"/><text class="item" font-size="14"><tspan x="25" y="14">Team collaboration and integration explained</tspan></text></g></g><g transform="translate(0,278)"><path d="M0 0H344" stroke="#0A0A0A" stroke-width="3" fill="none"/><rect x="0" y="8" width="28" height="22" fill="#0A0A0A"/><text x="14" y="23" text-anchor="middle" class="mono white" font-size="12" font-weight="700">08</text><text class="section-title" font-size="17"><tspan x="36" y="25">Academic integrity and copyright</tspan></text><g transform="translate(0,35)"><use href="#checked"/><text class="item" font-size="14"><tspan x="25" y="14">AI use, citations and copyright are traceable</tspan></text></g></g><g transform="translate(0,344)"><path d="M0 0H344" stroke="#0A0A0A" stroke-width="3" fill="none"/><rect x="0" y="8" width="28" height="22" fill="#0A0A0A"/><text x="14" y="23" text-anchor="middle" class="mono white" font-size="12" font-weight="700">09</text><text class="section-title" font-size="17"><tspan x="36" y="25">API keys and public material</tspan></text><g transform="translate(0,35)"><use href="#checked"/><text class="item" font-size="14"><tspan x="25" y="14">Free API keys verified</tspan></text></g><g transform="translate(0,56)"><use href="#checked"/><text class="item" font-size="14"><tspan x="25" y="14">AI disclosure and API key exposure checked</tspan></text></g></g></g>
+  <path d="M52 1073H788" class="rule"/>
+  <text id="svg-footnote" x="52" y="1103" class="secondary" font-size="12">This records the group’s self-check selections at the time of export.</text>
+  <text x="52" y="1133" class="eyebrow secondary">BNA TP FINAL · TEAM SELF-CHECK</text>
+  <text x="788" y="1133" text-anchor="end" class="mono secondary" font-size="12">A4</text>
+</svg>

@@ -8,6 +8,7 @@ Instructor: Prof. Shihmin Lo／指導教授：駱世民
 
 ## 文件 Documents
 - PRD（中英對照 / bilingual）：[docs/G3_PRD_v5_20261216_bilingual.md](docs/G3_PRD_v5_20261216_bilingual.md)
+- 自我檢核紀錄（英文 SVG / Self-check record）：[docs/NCNU_1151_BNA-EMI_G3_Self-check.svg](docs/NCNU_1151_BNA-EMI_G3_Self-check.svg)
 
 ## 說明
 - 純靜態網頁，沒有後端、資料庫或 API 金鑰；內容與審核狀態為 2026-12-16 主網站的快照。
