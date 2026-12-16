@@ -3018,10 +3018,10 @@ function conclusionHTML(){
 }
 /* ---- Agent desk: a visitor-run analysis agent. Runs entirely in the browser on the site's verified MOPS figures; no API, no keys, nothing written back. ---- */
 const AG_QS=[
- {k:'profit',zh:'營收成長有沒有變成獲利？',en:'Did revenue growth turn into profit?'},
- {k:'gm',zh:'毛利率怎麼變？',en:'How did gross margin move?'},
- {k:'opex',zh:'費用率怎麼變？',en:'How did the expense ratio move?'},
- {k:'peer',zh:'跟全家比，利潤率差在哪？',en:'How do margins compare with FamilyMart?'}];
+ {k:'profit',zh:'營收成長有沒有變成獲利？',en:'Did revenue growth turn into profit?',hl:{zh:['營收成長','獲利'],en:['revenue growth','profit']}},
+ {k:'gm',zh:'毛利率怎麼變？',en:'How did gross margin move?',hl:{zh:['毛利率'],en:['gross margin']}},
+ {k:'opex',zh:'費用率怎麼變？',en:'How did the expense ratio move?',hl:{zh:['費用率'],en:['expense ratio']}},
+ {k:'peer',zh:'跟全家比，利潤率差在哪？',en:'How do margins compare with FamilyMart?',hl:{zh:['全家','利潤率'],en:['margins','FamilyMart']}}];
 function agFin(){ return (S.data&&S.data.financials)||SEED.financials; }
 function agRows(){ return [...((agFin().quarterly||{}).rows||[])].filter(r=>r&&r.q&&r.rev!=null&&r.gm!=null&&r.om!=null).sort((a,b)=>a.q.localeCompare(b.q)); }
 function agPrevKey(q,c){ const y=+q.slice(0,4), n=+q.slice(5); return c==='yoy'?`${y-1}Q${n}`:(n===1?`${y-1}Q4`:`${y}Q${n-1}`); }
@@ -3112,14 +3112,17 @@ function agCompute(run){ const zh=S.lang==='zh'; const T=(a,b)=>zh?a:b; const qd
   const seen=new Set(); [cur,prv].forEach(r0=>(r0.sources||[]).filter(s=>s.tier==='A').forEach(s=>{ if(!seen.has(s.url)){ seen.add(s.url); out.sources.push(s); } }));
   return out; }
 
+function agAnsHL(s){ const P=[/沒有完全變成獲利/,/獲利也跟上/,/獲利大致跟著營收成長/,/營業利益率(下降|上升) [\d.]+ 個百分點/,/不算突然變動/,/列為「突然變動」/,/屬於離群值/,/是網站收錄 \d+ 季中最(高|低)/,/所以營業利益率較低/,/(毛利率|費用率) [\d.]+%/,
+  /not all of it reached profit/,/profit kept up/,/profit roughly kept pace/,/operating margin (fell|rose) [\d.]+ pp/,/so it is not an abrupt change/,/so it counts as an abrupt change/,/an outlier/,/the (highest|lowest) of the \d+ quarters on the site/,/so its operating margin is lower/,/(Gross margin|Expense ratio) was [\d.]+%/];
+  const hs=[]; P.forEach(re=>{ const m=s.match(re); if(m) hs.push(m[0]); }); return hlBody({zh:s,en:s,hl:{zh:hs,en:hs}}); }
 function agRunHTML(run,anim){ const zh=S.lang==='zh'; const T=(a,b)=>zh?a:b; const o=agCompute(run); const d=(i)=>anim?` style="animation-delay:${(i*0.32).toFixed(2)}s"`:'';
   const ns=o.steps.length; const dt=new Date(run.at);
   return `<article class="ag-run${anim?' anim':''}" aria-live="polite">
-   <div class="ag-you"><span class="ag-who">${T('你問','You asked')}</span><p>${esc(o.ask)}</p></div>
+   <div class="ag-you"><span class="ag-who">${T('你問','You asked')}</span><p>${hlBody({zh:o.ask,en:o.ask,hl:(AG_QS.find(x=>x.k===run.q)||AG_QS[0]).hl})}</p></div>
    <div class="ag-bot"><span class="ag-who">Agent</span><span class="ag-time">${T('執行時間','Run at')} ${esc(fmtDT(dt.toISOString()))}</span>
     ${ns?`<ol class="ag-steps">${o.steps.map((s,i)=>`<li class="${s[2]?'warn':''}"${d(i)}><b>${esc(s[0])}</b><span>${esc(s[1])}</span></li>`).join('')}</ol>`:''}
     <div class="ag-ans"${d(ns)}>
-     <p class="ag-a"><b>${T('回答','Answer')}</b>${esc(o.answer)}</p>
+     <p class="ag-a"><b>${T('回答','Answer')}</b>${agAnsHL(o.answer)}</p>
      ${o.rows.length?`<table class="t ag-t"><thead><tr>${o.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${o.rows.map(r=>`<tr>${r.map((c,j)=>`<td${j?' class="num"':''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:''}
      ${o.basis.length?`<div class="ag-k"><b>${T('依據','Basis')}</b><ul>${o.basis.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
      ${o.events.length?`<div class="ag-k"><b>${T('同期事件（只代表時間重疊）','Events in the same quarter (overlap in time only)')}</b><ul>${o.events.map(e=>`<li><span class="muted">${esc(e.event_date)}</span> <a href="#event-${esc(e.id)}">${esc(tx(e.title))}</a></li>`).join('')}</ul></div>`:''}
