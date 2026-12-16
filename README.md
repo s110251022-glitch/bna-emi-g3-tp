@@ -6,6 +6,9 @@ Instructor: Prof. Shihmin Lo／指導教授：駱世民
 - 網站：https://s110251022-glitch.github.io/bna-emi-g3-tp/
 - 首頁檔案：`index.html`（雙語單頁網站：首頁、Agent 分析台、PESTEL、BMC、Financial BI、News DA（TP-DA）、每週情報、詞彙表、團隊與方法）
 
+## 文件 Documents
+- PRD（中英對照 / bilingual）：[docs/G3_PRD_v5_20261216_bilingual.md](docs/G3_PRD_v5_20261216_bilingual.md)
+
 ## 說明
 - 純靜態網頁，沒有後端、資料庫或 API 金鑰；內容與審核狀態為 2026-12-16 主網站的快照。
 - 外部載入：Chart.js（cdnjs）、YouTube（組員 D-ID 影片，點擊後才載入）；標籤點閱數使用免費、免金鑰的公開計數服務（匿名，不含個人資料）。
