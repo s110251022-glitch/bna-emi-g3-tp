@@ -5705,7 +5705,7 @@ function boot(){
 }
 S.dbState='snapshot'; S.sample=false; S.revLoaded=true; render(); /* GitHub Pages: static snapshot, no database, no AI */
 </script>
-<script>(function(){function fitHero(){var el=document.querySelector('.hero2-top');if(!el)return;el.style.paddingBottom='';if(innerWidth<900||innerHeight<560)return;var b=el.getBoundingClientRect().bottom+(window.scrollY||0);var extra=Math.round(innerHeight-2-b);if(extra>0&&extra<=320)el.style.paddingBottom=(22+extra)+'px';}
+<script>(function(){function fitHero(){var el=document.querySelector('.hero2-top');if(!el)return;el.style.paddingBottom='';el.style.paddingTop='';if(innerWidth<900||innerHeight<560)return;var b=el.getBoundingClientRect().bottom+(window.scrollY||0);var extra=Math.round(innerHeight-2-b);if(extra>0&&extra<=320){var up=Math.round(extra*0.45);el.style.paddingTop=(14+up)+'px';el.style.paddingBottom=(22+extra-up)+'px';}}
 var t;function later(){clearTimeout(t);t=setTimeout(fitHero,60);}addEventListener('load',function(){fitHero();setTimeout(fitHero,400);});addEventListener('resize',later);addEventListener('hashchange',function(){setTimeout(fitHero,120);});document.addEventListener('click',function(){setTimeout(fitHero,150);},true);try{new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}})();</script>
 </body>
 </html>
