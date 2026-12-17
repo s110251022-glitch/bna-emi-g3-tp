@@ -5111,7 +5111,7 @@ const NAV_GRP={home:['看結論','Conclusions'],pestel:['看證據','Evidence'],
 function paintSide(items){
   const el=document.getElementById('sn-list'); if(!el) return; const zh=S.lang==='zh';
   el.setAttribute('aria-label', zh?'網站選單':'Site menu');
-  el.innerHTML=items.map((it,i)=>{ const a=zh?it.zh:it.en, b=zh?it.en:it.zh; return `${navGrp(it.ic,zh)}<a href="${esc(it.href)}" class="${it.on?'on':''}" ${it.on?'aria-current="page"':''} ${b&&b!==a?`title="${esc(b)}"`:''}><span class="sn-n" aria-hidden="true">${i}</span><span class="sn-i">${navIcon(it.ic)}</span><span>${esc(a)}</span></a>${it.ic==='review'?revSubNav():''}${it.ic==='bmc'&&it.on?bmcSubNav():''}`; }).join('');
+  el.innerHTML=items.map((it,i)=>{ const a=zh?it.zh:it.en, b=zh?it.en:it.zh; return `${navGrp(it.ic,zh)}<a href="${esc(it.href)}" class="${it.on?'on':''}" ${it.on?'aria-current="page"':''} ${zh&&b&&b!==a?`title="${esc(b)}"`:''}><span class="sn-n" aria-hidden="true">${i}</span><span class="sn-i">${navIcon(it.ic)}</span><span>${esc(a)}</span></a>${it.ic==='review'?revSubNav():''}${it.ic==='bmc'&&it.on?bmcSubNav():''}`; }).join('');
 }
 const sideMQ = window.matchMedia ? matchMedia('(min-width:761px)') : {matches:false,addEventListener(){}};
 function syncHdr(){ const h=document.querySelector('header.top'); if(h) document.documentElement.style.setProperty('--hdr-h', h.offsetHeight+'px'); }
@@ -5131,7 +5131,7 @@ function paintMenu(items){
   const x=document.getElementById('sm-close'); if(x) x.setAttribute('aria-label', zh?'關閉選單':'Close menu');
   list.setAttribute('aria-label', zh?'網站選單':'Site menu'); paintSide(items); if(mb&&sideMQ.matches) mb.setAttribute('aria-expanded', document.body.classList.contains('side-on')); const hb=document.getElementById('home-btn'); if(hb) hb.setAttribute('aria-label', zh?'回首頁':'Home'); setTimeout(syncHdr,0);
   list.className='sn-list sm-snl';
-  list.innerHTML = items.map((it,i)=>{ const a=zh?it.zh:it.en, b=zh?it.en:it.zh; return `${navGrp(it.ic,zh)}<a href="${esc(it.href)}" class="${it.on?'on':''}" ${it.on?'aria-current="page"':''} ${b&&b!==a?`title="${esc(b)}"`:''}><span class="sn-n" aria-hidden="true">${i}</span><span class="sn-i">${navIcon(it.ic)}</span><span>${esc(a)}</span></a>${it.ic==='review'?revSubNav():''}${it.ic==='bmc'&&it.on?bmcSubNav():''}`; }).join('');
+  list.innerHTML = items.map((it,i)=>{ const a=zh?it.zh:it.en, b=zh?it.en:it.zh; return `${navGrp(it.ic,zh)}<a href="${esc(it.href)}" class="${it.on?'on':''}" ${it.on?'aria-current="page"':''} ${zh&&b&&b!==a?`title="${esc(b)}"`:''}><span class="sn-n" aria-hidden="true">${i}</span><span class="sn-i">${navIcon(it.ic)}</span><span>${esc(a)}</span></a>${it.ic==='review'?revSubNav():''}${it.ic==='bmc'&&it.on?bmcSubNav():''}`; }).join('');
 }
 function menuOpen(){ const m=document.getElementById('side-menu'); if(!m) return; m.hidden=false; document.body.classList.add('menu-open'); requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add('open'))); const b=document.getElementById('menu-btn'); if(b) b.setAttribute('aria-expanded','true'); const on=m.querySelector('#sm-list a.on')||m.querySelector('#sm-list a'); setTimeout(()=>{ (document.getElementById('sm-close')||on).focus(); },60); }
 function menuClose(focusBtn){ const m=document.getElementById('side-menu'); if(!m||m.hidden) return; m.classList.remove('open'); document.body.classList.remove('menu-open'); const b=document.getElementById('menu-btn'); if(b) b.setAttribute('aria-expanded','false'); setTimeout(()=>{ m.hidden=true; },220); if(focusBtn&&b) b.focus(); }
