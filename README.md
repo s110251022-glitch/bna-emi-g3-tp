@@ -11,7 +11,7 @@ Instructor: Prof. Shihmin Lo／指導教授：駱世民
 - 自我檢核紀錄（英文 SVG / Self-check record）：[docs/NCNU_1151_BNA-EMI_G3_Self-check.svg](docs/NCNU_1151_BNA-EMI_G3_Self-check.svg)
 
 ## 說明
-- 純靜態網頁，沒有後端、資料庫或 API 金鑰；內容與審核狀態為 2026-12-16 主網站的快照。
+- 純靜態網頁，沒有後端、資料庫或 API 金鑰；內容與審核狀態每天約 06:50（台北）自動同步自主網站（`tools/build_site.py`，只更新資料、只帶審核狀態，不含審核者姓名、帳號或留言）。
 - 外部載入：Chart.js（cdnjs）、YouTube（組員 D-ID 影片，點擊後才載入）；標籤點閱數使用免費、免金鑰的公開計數服務（匿名，不含個人資料）。
 - 資料來源以公開資訊觀測站（MOPS）、統一超商公開財報、官方公告與原始新聞報導為主，各頁均附原始連結。
 - AI 使用揭露：資料整理與初稿由 BNA Agent（Claude）協助，解讀經小組討論、改寫並審核。
